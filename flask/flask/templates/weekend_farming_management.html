@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block title %}Weekend Farming Management{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">Weekend Farming Management</h2>
+    
+    <!-- Farm Permission Toggle -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h4>Farm Permission Settings</h4>
+        </div>
+        <div class="card-body">
+            <form method="POST" action="/farmer/weekend_farming_management">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group mb-3">
+                            <label for="farm_location">Farm Location</label>
+                            <input type="text" class="form-control" id="farm_location" name="farm_location" 
+                                   value="{{ farm_details.location if farm_details else '' }}" required>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group mb-3">
+                            <label for="acreage">Acreage</label>
+                            <input type="number" step="0.1" class="form-control" id="acreage" name="acreage" 
+                                   value="{{ farm_details.acreage if farm_details else '' }}" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group mb-3">
+                            <label for="max_members">Maximum Members Allowed</label>
+                            <input type="number" class="form-control" id="max_members" name="max_members" 
+                                   value="{{ farm_details.max_members if farm_details else '' }}" required>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group mb-3">
+                            <label for="status">Farm Status</label>
+                            <select class="form-control" id="status" name="status">
+                                <option value="open" {{ 'selected' if farm_details and farm_details.status == 'open' else '' }}>Open</option>
+                                <option value="closed" {{ 'selected' if farm_details and farm_details.status == 'closed' else '' }}>Closed</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group mb-3">
+                    <label for="description">Farm Description</label>
+                    <textarea class="form-control" id="description" name="description" rows="3">{{ farm_details.description if farm_details else '' }}</textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Update Farm Settings</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Current Bookings -->
+    <div class="card">
+        <div class="card-header">
+            <h4>Weekend Farming Bookings</h4>
+        </div>
+        <div class="card-body">
+            {% if bookings %}
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Weekend Farmer</th>
+                                <th>Booking Date</th>
+                                <th>Status</th>
+                                <th>Distance</th>
+                                <th>Contact</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for booking in bookings %}
+                            <tr>
+                                <td>{{ booking.weekend_farmer_name }}</td>
+                                <td>{{ booking.booking_date }}</td>
+                                <td>
+                                    <span class="badge badge-{{ 'success' if booking.status == 'confirmed' else 'warning' if booking.status == 'pending' else 'danger' }}">
+                                        {{ booking.status.title() }}
+                                    </span>
+                                </td>
+                                <td>{{ booking.distance if booking.distance else 'Calculating...' }}</td>
+                                <td>{{ booking.weekend_farmer_contact }}</td>
+                                <td>
+                                    {% if booking.status == 'pending' %}
+                                        <form method="POST" action="/farmer/update_booking_status" class="d-inline">
+                                            <input type="hidden" name="booking_id" value="{{ booking.id }}">
+                                            <input type="hidden" name="status" value="confirmed">
+                                            <button type="submit" class="btn btn-sm btn-success">Confirm</button>
+                                        </form>
+                                        <form method="POST" action="/farmer/update_booking_status" class="d-inline">
+                                            <input type="hidden" name="booking_id" value="{{ booking.id }}">
+                                            <input type="hidden" name="status" value="rejected">
+                                            <button type="submit" class="btn btn-sm btn-danger">Reject</button>
+                                        </form>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="text-muted">No bookings yet. Weekend farmers will be able to book slots once your farm is open.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<style>
+.btn-purple {
+    background-color: #6f42c1;
+    border-color: #6f42c1;
+    color: white;
+}
+
+.btn-purple:hover {
+    background-color: #5a359b;
+    border-color: #5a359b;
+    color: white;
+}
+
+.text-purple {
+    color: #6f42c1 !important;
+}
+</style>
+{% endblock %}

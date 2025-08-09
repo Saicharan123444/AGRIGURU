@@ -1,0 +1,276 @@
+{% extends "base.html" %}
+
+{% block title %}Agricultural News - Smart Farming Assistant{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h1><i class="fas fa-newspaper me-2 text-primary"></i><span data-translate="agricultural-news">Agricultural News</span></h1>
+                    <p class="text-muted mb-0" data-translate="news-subtitle">Latest updates and insights for farmers</p>
+                </div>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-success" onclick="refreshNews()">
+                        <i class="fas fa-sync-alt me-2"></i><span data-translate="refresh">Refresh</span>
+                    </button>
+                    <select class="form-select" id="newsLanguage" style="width: 150px;" onchange="translateNews()">
+                        <option value="en">English</option>
+                        <option value="hi">हिंदी</option>
+                        <option value="te">తెలుగు</option>
+                        <option value="ta">தமிழ்</option>
+                        <option value="kn">ಕನ್ನಡ</option>
+                    </select>
+                <a href="/farmer/dashboard" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading indicator -->
+    <div class="row" id="loadingIndicator" style="display: none;">
+        <div class="col-12 text-center">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="mt-2">Loading latest news...</p>
+        </div>
+    </div>
+
+    <div class="row" id="newsContent">
+        <div class="col-md-8" id="newsArticles">
+            <!-- News articles will be loaded here -->
+            <div class="card shadow-sm mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Loading agricultural news...</h5>
+                    <p class="card-text">Please wait while we fetch the latest updates for you.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h6 class="mb-0"><i class="fas fa-bullhorn me-2"></i><span data-translate="quick-updates">Quick Updates</span></h6>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="fas fa-circle text-success me-2"></i><span data-translate="wheat-prices">Wheat prices up 3% this week</span></li>
+                        <li class="mb-2"><i class="fas fa-circle text-warning me-2"></i><span data-translate="monsoon-forecast">Monsoon forecast updated</span></li>
+                        <li class="mb-2"><i class="fas fa-circle text-info me-2"></i><span data-translate="insurance-policies">New agricultural insurance policies</span></li>
+                        <li class="mb-2"><i class="fas fa-circle text-primary me-2"></i><span data-translate="training-programs">Farmer training programs launched</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let newsArticles = [];
+let currentNewsLanguage = 'en';
+
+// Page-specific translations
+const newsTranslations = {
+    'en': {
+        'agricultural-news': 'Agricultural News',
+        'news-subtitle': 'Latest updates and insights for farmers',
+        'refresh': 'Refresh',
+        'quick-updates': 'Quick Updates',
+        'wheat-prices': 'Wheat prices up 3% this week',
+        'monsoon-forecast': 'Monsoon forecast updated',
+        'insurance-policies': 'New agricultural insurance policies',
+        'training-programs': 'Farmer training programs launched',
+        'read-more': 'Read More',
+        'published-on': 'Published on:'
+    },
+    'hi': {
+        'agricultural-news': 'कृषि समाचार',
+        'news-subtitle': 'किसानों के लिए नवीनतम अपडेट और जानकारियां',
+        'refresh': 'रिफ्रेश',
+        'quick-updates': 'तुरंत अपडेट',
+        'wheat-prices': 'गेहूं की कीमतें इस सप्ताह 3% बढ़ें',
+        'monsoon-forecast': 'मानसून पूर्वानुमान अपडेट',
+        'insurance-policies': 'नीति कृषि बीमा योजनाएं',
+        'training-programs': 'किसान प्रशिक्षण कार्यक्रम शुरू',
+        'read-more': 'और पढ़ें',
+        'published-on': 'प्रकाशित:'
+    },
+    'te': {
+        'agricultural-news': 'వ్యవసాయ వార్తలు',
+        'news-subtitle': 'రైతులకు తాజా అప్డేట్లు మరియు వివరాలు',
+        'refresh': 'రిఫ్రెష్',
+        'quick-updates': 'త్వరిత అప్డేట్లు',
+        'read-more': 'రొండు చదవండి',
+        'published-on': 'ప్రకటించబడినది:'
+    },
+    'ta': {
+        'agricultural-news': 'விவசாய செய்திகள்',
+        'news-subtitle': 'விவசாயிகளுக்கான செய்திகள் மற்றும் தகவல்கள்',
+        'refresh': 'புதுப்பி',
+        'quick-updates': 'வேகமான புதுப்பிதழ்வுகள்',
+        'read-more': 'மேலும் படி',
+        'published-on': 'வெளியிடப்பட்டது:'
+    },
+    'kn': {
+        'agricultural-news': 'ಕೃಷಿ ಸಮಾಚಾರ',
+        'news-subtitle': 'ರೈತರುಗாಗಿ ಅಭಿವೃದ್ಧಿ ಮತ್தು ತಕವಲು',
+        'refresh': 'ರಿಫ್ರೆಷ್',
+        'quick-updates': 'ತ್ವರಿತ ಅಪ್ಡೇಟ್ಗಳು',
+        'read-more': 'ಹೆಚ್ಚಿನ ೋಡಿ',
+        'published-on': 'ಪ್ರಕದನೆಗೋದಿದೆ:'
+    }
+};
+
+function refreshNews() {
+    document.getElementById('loadingIndicator').style.display = 'block';
+    
+    fetch('/api/agriculture_news')
+    .then(response => response.json())
+    .then(data => {
+        document.getElementById('loadingIndicator').style.display = 'none';
+        
+        if (data.status === 'success') {
+            newsArticles = data.articles;
+            displayNewsArticles(data.articles);
+        } else {
+            alert('Failed to load news: ' + data.message);
+        }
+    })
+    .catch(error => {
+        document.getElementById('loadingIndicator').style.display = 'none';
+        console.error('Error:', error);
+        alert('Error fetching news');
+    });
+}
+
+function displayNewsArticles(articles) {
+    const newsContainer = document.getElementById('newsArticles');
+    newsContainer.innerHTML = '';
+
+    if (!articles || articles.length === 0) {
+        newsContainer.innerHTML = `
+            <div class="card shadow-sm mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">No news available</h5>
+                    <p class="card-text">Unable to fetch news at the moment. Please try again later.</p>
+                </div>
+            </div>
+        `;
+        return;
+    }
+
+    articles.forEach(article => {
+        const card = document.createElement('div');
+        card.className = 'card shadow-sm mb-3';
+        
+        const publishedDate = article.published_date ? 
+            new Date(article.published_date).toLocaleDateString() : 
+            'Date unknown';
+        
+        card.innerHTML = `
+            <div class="card-body">
+                <h5 class="card-title">${article.title}</h5>
+                <p class="card-text">${article.description}</p>
+                <small class="text-muted"><span data-translate="published-on">Published on:</span> ${publishedDate}</small>
+                <br>
+                ${article.link !== '#' ? `<a href="${article.link}" target="_blank" class="btn btn-primary btn-sm mt-2"><span data-translate="read-more">Read More</span></a>` : ''}
+                <small class="text-muted ms-2">Source: ${article.source}</small>
+            </div>
+        `;
+        
+        newsContainer.appendChild(card);
+    });
+}
+
+function translateNews() {
+    const selectedLang = document.getElementById('newsLanguage').value;
+    currentNewsLanguage = selectedLang;
+    
+    // Update page-specific translations
+    pageSpecificTranslation(selectedLang);
+    
+    // Translate news articles if available
+    if (newsArticles.length > 0) {
+        translateArticles(newsArticles, selectedLang);
+    }
+}
+
+function translateArticles(articles, targetLang) {
+    if (targetLang === 'en') {
+        displayNewsArticles(articles);
+        return;
+    }
+    
+    // For non-English languages, we'll translate article titles and descriptions
+    const translationPromises = articles.map(article => {
+        return fetch('/api/translate', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                text: article.title + '|||' + article.description,
+                target_language: targetLang
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.status === 'success') {
+                const [translatedTitle, translatedDesc] = data.translated_text.split('|||');
+                return {
+                    ...article,
+                    title: translatedTitle || article.title,
+                    description: translatedDesc || article.description
+                };
+            }
+            return article;
+        })
+        .catch(() => article);
+    });
+    
+    Promise.all(translationPromises)
+    .then(translatedArticles => {
+        displayNewsArticles(translatedArticles);
+    });
+}
+
+// Page-specific translation function
+function pageSpecificTranslation(lang) {
+    if (newsTranslations[lang]) {
+        for (const [key, value] of Object.entries(newsTranslations[lang])) {
+            const elements = document.querySelectorAll(`[data-translate="${key}"]`);
+            elements.forEach(element => {
+                element.textContent = value;
+            });
+        }
+    }
+}
+
+// Load news on page load
+document.addEventListener('DOMContentLoaded', function() {
+    refreshNews();
+    
+    // Set news language selector to match global language
+    const savedLanguage = localStorage.getItem('selectedLanguage') || 'en';
+    document.getElementById('newsLanguage').value = savedLanguage;
+    currentNewsLanguage = savedLanguage;
+});
+
+// Listen for global language changes
+window.addEventListener('languageChanged', function(event) {
+    const newLang = event.detail.language;
+    document.getElementById('newsLanguage').value = newLang;
+    currentNewsLanguage = newLang;
+    pageSpecificTranslation(newLang);
+    
+    if (newsArticles.length > 0) {
+        translateArticles(newsArticles, newLang);
+    }
+});
+</script>
+{% endblock %}

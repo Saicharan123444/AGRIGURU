@@ -1,0 +1,238 @@
+{% extends "base.html" %}
+
+{% block title %}Weekend Farmer Dashboard - Smart Farming{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2><i class="fas fa-calendar-alt text-success me-2"></i>Weekend Farmer Dashboard</h2>
+                <span class="badge bg-success fs-6">Welcome, {{ user_name }}!</span>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="row mb-4">
+                <div class="col-md-3">
+                    <div class="card text-center bg-primary text-white">
+                        <div class="card-body">
+                            <i class="fas fa-calendar-check fa-2x mb-2"></i>
+                            <h5>Bookings This Month</h5>
+                            <h3>3</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-center bg-success text-white">
+                        <div class="card-body">
+                            <i class="fas fa-seedling fa-2x mb-2"></i>
+                            <h5>Farms Visited</h5>
+                            <h3>8</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-center bg-warning text-white">
+                        <div class="card-body">
+                            <i class="fas fa-clock fa-2x mb-2"></i>
+                            <h5>Hours Spent Farming</h5>
+                            <h3>24</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-center bg-info text-white">
+                        <div class="card-body">
+                            <i class="fas fa-star fa-2x mb-2"></i>
+                            <h5>Experience Points</h5>
+                            <h3>1,250</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Cards -->
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 hover-shadow">
+                        <div class="card-body text-center">
+                            <i class="fas fa-search fa-3x text-primary mb-3"></i>
+                            <h5 class="card-title">Find Farms</h5>
+                            <p class="card-text">Discover available farms near you for weekend farming experiences.</p>
+                            <a href="{{ url_for('weekend_farmer_find_farms') }}" class="btn btn-primary">
+                                <i class="fas fa-arrow-right me-2"></i>Find Farms
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 hover-shadow">
+                        <div class="card-body text-center">
+                            <i class="fas fa-calendar-check fa-3x text-success mb-3"></i>
+                            <h5 class="card-title">My Bookings</h5>
+                            <p class="card-text">View and manage your upcoming and past farm visits.</p>
+                            <a href="{{ url_for('weekend_farmer_book_farm') }}" class="btn btn-success">
+                                <i class="fas fa-arrow-right me-2"></i>My Bookings
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 hover-shadow">
+                        <div class="card-body text-center">
+                            <i class="fas fa-heart fa-3x text-danger mb-3"></i>
+                            <h5 class="card-title">Favorite Farms</h5>
+                            <p class="card-text">Access your favorite farms and book repeat visits easily.</p>
+                            <a href="#" class="btn btn-danger">
+                                <i class="fas fa-arrow-right me-2"></i>Favorites
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 hover-shadow">
+                        <div class="card-body text-center">
+                            <i class="fas fa-users fa-3x text-warning mb-3"></i>
+                            <h5 class="card-title">Community</h5>
+                            <p class="card-text">Connect with other weekend farmers and share experiences.</p>
+                            <a href="#" class="btn btn-warning">
+                                <i class="fas fa-arrow-right me-2"></i>Join Community
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 hover-shadow">
+                        <div class="card-body text-center">
+                            <i class="fas fa-camera fa-3x text-info mb-3"></i>
+                            <h5 class="card-title">Share Photos</h5>
+                            <p class="card-text">Share your farming experiences with photos and stories.</p>
+                            <a href="#" class="btn btn-info">
+                                <i class="fas fa-arrow-right me-2"></i>Share Experience
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 hover-shadow">
+                        <div class="card-body text-center">
+                            <i class="fas fa-graduation-cap fa-3x text-secondary mb-3"></i>
+                            <h5 class="card-title">Learn</h5>
+                            <p class="card-text">Access farming guides, tutorials, and educational content.</p>
+                            <a href="#" class="btn btn-secondary">
+                                <i class="fas fa-arrow-right me-2"></i>Learning Center
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upcoming Bookings -->
+            <div class="row mt-4">
+                <div class="col-md-8">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5><i class="fas fa-calendar-alt me-2"></i>Upcoming Bookings</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="list-group list-group-flush">
+                                <div class="list-group-item d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-1">Green Valley Farm</h6>
+                                        <p class="mb-1">Organic vegetable farming experience</p>
+                                        <small class="text-muted">Saturday, January 20, 2024 - 9:00 AM</small>
+                                    </div>
+                                    <div>
+                                        <span class="badge bg-success">Confirmed</span>
+                                    </div>
+                                </div>
+                                <div class="list-group-item d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-1">Sunrise Orchards</h6>
+                                        <p class="mb-1">Fruit harvesting and processing</p>
+                                        <small class="text-muted">Sunday, January 28, 2024 - 8:00 AM</small>
+                                    </div>
+                                    <div>
+                                        <span class="badge bg-warning">Pending</span>
+                                    </div>
+                                </div>
+                                <div class="list-group-item d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-1">Heritage Rice Farm</h6>
+                                        <p class="mb-1">Traditional rice cultivation methods</p>
+                                        <small class="text-muted">Saturday, February 3, 2024 - 7:00 AM</small>
+                                    </div>
+                                    <div>
+                                        <span class="badge bg-info">Group Booking</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5><i class="fas fa-trophy me-2"></i>Achievements</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <div class="d-flex align-items-center mb-2">
+                                    <i class="fas fa-medal text-gold me-2"></i>
+                                    <span>First Farm Visit</span>
+                                </div>
+                                <div class="progress" style="height: 5px;">
+                                    <div class="progress-bar bg-success" style="width: 100%"></div>
+                                </div>
+                                <small class="text-success">Completed!</small>
+                            </div>
+                            <div class="mb-3">
+                                <div class="d-flex align-items-center mb-2">
+                                    <i class="fas fa-star text-warning me-2"></i>
+                                    <span>Weekend Warrior</span>
+                                </div>
+                                <div class="progress" style="height: 5px;">
+                                    <div class="progress-bar bg-warning" style="width: 60%"></div>
+                                </div>
+                                <small class="text-muted">3/5 weekend visits</small>
+                            </div>
+                            <div class="mb-3">
+                                <div class="d-flex align-items-center mb-2">
+                                    <i class="fas fa-camera text-info me-2"></i>
+                                    <span>Photo Chronicler</span>
+                                </div>
+                                <div class="progress" style="height: 5px;">
+                                    <div class="progress-bar bg-info" style="width: 80%"></div>
+                                </div>
+                                <small class="text-muted">8/10 photos shared</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.hover-shadow:hover {
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+    transform: translateY(-2px);
+    transition: all 0.3s ease;
+}
+
+.card {
+    transition: all 0.3s ease;
+}
+
+.text-gold {
+    color: #ffd700;
+}
+</style>
+
+{% endblock %}

@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+
+{% block title %}Agent Dashboard - Smart Farming{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2><i class="fas fa-user-tie text-primary me-2"></i>Agent Dashboard</h2>
+                <span class="badge bg-primary fs-6">Welcome, {{ user_name }}!</span>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="row mb-4">
+                <div class="col-md-3">
+                    <div class="card text-center bg-primary text-white">
+                        <div class="card-body">
+                            <i class="fas fa-users fa-2x mb-2"></i>
+                            <h5>Active Farmers</h5>
+                            <h3>24</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-center bg-success text-white">
+                        <div class="card-body">
+                            <i class="fas fa-seedling fa-2x mb-2"></i>
+                            <h5>Crop Listings</h5>
+                            <h3>45</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-center bg-warning text-white">
+                        <div class="card-body">
+                            <i class="fas fa-handshake fa-2x mb-2"></i>
+                            <h5>Pending Offers</h5>
+                            <h3>12</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-center bg-info text-white">
+                        <div class="card-body">
+                            <i class="fas fa-chart-line fa-2x mb-2"></i>
+                            <h5>This Month Sales</h5>
+                            <h3>₹1.2L</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Cards -->
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 hover-shadow">
+                        <div class="card-body text-center">
+                            <i class="fas fa-users fa-3x text-primary mb-3"></i>
+                            <h5 class="card-title">Manage Farmers</h5>
+                            <p class="card-text">View and manage farmers under your supervision. Monitor their activities and provide support.</p>
+                            <a href="{{ url_for('agent_manage_farmers') }}" class="btn btn-primary">
+                                <i class="fas fa-arrow-right me-2"></i>Manage Farmers
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 hover-shadow">
+                        <div class="card-body text-center">
+                            <i class="fas fa-chart-bar fa-3x text-success mb-3"></i>
+                            <h5 class="card-title">Market Updates</h5>
+                            <p class="card-text">Update market prices, trends, and provide market insights to farmers.</p>
+                            <a href="{{ url_for('agent_market_updates') }}" class="btn btn-success">
+                                <i class="fas fa-arrow-right me-2"></i>Market Updates
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 hover-shadow">
+                        <div class="card-body text-center">
+                            <i class="fas fa-seedling fa-3x text-warning mb-3"></i>
+                            <h5 class="card-title">Crop Listings</h5>
+                            <p class="card-text">Help farmers create and manage crop listings. Monitor sales and transactions.</p>
+                            <a href="#" class="btn btn-warning">
+                                <i class="fas fa-arrow-right me-2"></i>View Listings
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 hover-shadow">
+                        <div class="card-body text-center">
+                            <i class="fas fa-handshake fa-3x text-info mb-3"></i>
+                            <h5 class="card-title">Offers Management</h5>
+                            <p class="card-text">Assist farmers in managing offers from buyers and facilitate transactions.</p>
+                            <a href="#" class="btn btn-info">
+                                <i class="fas fa-arrow-right me-2"></i>Manage Offers
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 hover-shadow">
+                        <div class="card-body text-center">
+                            <i class="fas fa-bell fa-3x text-danger mb-3"></i>
+                            <h5 class="card-title">Notifications</h5>
+                            <p class="card-text">Send notifications and updates to farmers via SMS and other channels.</p>
+                            <a href="#" class="btn btn-danger">
+                                <i class="fas fa-arrow-right me-2"></i>Send Notifications
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 hover-shadow">
+                        <div class="card-body text-center">
+                            <i class="fas fa-chart-pie fa-3x text-secondary mb-3"></i>
+                            <h5 class="card-title">Reports</h5>
+                            <p class="card-text">Generate reports on farmer activities, sales, and market performance.</p>
+                            <a href="#" class="btn btn-secondary">
+                                <i class="fas fa-arrow-right me-2"></i>View Reports
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activities -->
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5><i class="fas fa-clock me-2"></i>Recent Activities</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="list-group list-group-flush">
+                                <div class="list-group-item d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <i class="fas fa-user-plus text-success me-2"></i>
+                                        New farmer registered: Rajesh Kumar
+                                    </div>
+                                    <small class="text-muted">2 hours ago</small>
+                                </div>
+                                <div class="list-group-item d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <i class="fas fa-seedling text-primary me-2"></i>
+                                        Crop listing updated: Rice - 500kg
+                                    </div>
+                                    <small class="text-muted">4 hours ago</small>
+                                </div>
+                                <div class="list-group-item d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <i class="fas fa-handshake text-warning me-2"></i>
+                                        New offer received for Wheat
+                                    </div>
+                                    <small class="text-muted">6 hours ago</small>
+                                </div>
+                                <div class="list-group-item d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <i class="fas fa-chart-line text-info me-2"></i>
+                                        Market price updated for Tomatoes
+                                    </div>
+                                    <small class="text-muted">1 day ago</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.hover-shadow:hover {
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+    transform: translateY(-2px);
+    transition: all 0.3s ease;
+}
+
+.card {
+    transition: all 0.3s ease;
+}
+</style>
+
+{% endblock %}

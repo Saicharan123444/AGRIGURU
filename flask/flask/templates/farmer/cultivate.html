@@ -1,0 +1,377 @@
+{% extends "base.html" %}
+
+{% block title %}Cultivate - Smart Farming Assistant{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h1><i class="fas fa-seedling me-2 text-success"></i><span id="cultivate-title">Cultivate</span></h1>
+                    <p class="text-muted mb-0" id="cultivate-desc">Get AI-powered crop recommendations based on your location and conditions</p>
+                </div>
+                <div class="d-flex gap-2">
+                    <select class="form-select" id="languageSelect" style="width: 150px;" onchange="changeLanguage()">
+                        <option value="en">English</option>
+                        <option value="hi">हिंदी</option>
+                        <option value="te">తెలుగు</option>
+                        <option value="ta">தமிழ்</option>
+                        <option value="kn">ಕನ್ನಡ</option>
+                    </select>
+                    <button class="btn btn-outline-info" onclick="testSMS()">
+                        <i class="fas fa-sms me-2"></i><span id="sms-test">Test SMS</span>
+                    </button>
+                </div>
+                <a href="/farmer/dashboard" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-map-marker-alt me-2"></i>Location & Soil Details</h5>
+                </div>
+                <div class="card-body">
+                    <form id="cultivateForm">
+                        <div class="mb-3">
+                            <label class="form-label">Location</label>
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="location" placeholder="Enter your location" required>
+                                <button class="btn btn-outline-primary" type="button" onclick="detectLocation()">
+                                    <i class="fas fa-crosshairs"></i>
+                                </button>
+                            </div>
+                            <input type="hidden" id="latitude">
+                            <input type="hidden" id="longitude">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Soil Type</label>
+                            <select class="form-select" id="soilType" required>
+                                <option value="">Select soil type</option>
+                                <option value="clay">Clay</option>
+                                <option value="sandy">Sandy</option>
+                                <option value="loamy">Loamy</option>
+                                <option value="silt">Silt</option>
+                                <option value="peaty">Peaty</option>
+                                <option value="chalky">Chalky</option>
+                            </select>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label" id="nitrogen-label">Nitrogen (N)</label>
+                                <input type="number" class="form-control" id="nitrogen" placeholder="50" min="0" max="200" value="50">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label" id="phosphorus-label">Phosphorus (P)</label>
+                                <input type="number" class="form-control" id="phosphorus" placeholder="30" min="0" max="200" value="30">
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label" id="potassium-label">Potassium (K)</label>
+                                <input type="number" class="form-control" id="potassium" placeholder="40" min="0" max="200" value="40">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label" id="ph-label">pH Level</label>
+                                <input type="number" class="form-control" id="ph" placeholder="6.5" min="0" max="14" step="0.1" value="6.5">
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label" id="temperature-label">Temperature (°C)</label>
+                                <input type="number" class="form-control" id="temperature" placeholder="25" min="-10" max="50" value="25">
+                                <small class="text-muted" id="temp-note">Leave blank to use NASA data</small>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label" id="humidity-label">Humidity (%)</label>
+                                <input type="number" class="form-control" id="humidity" placeholder="60" min="0" max="100" value="60">
+                                <small class="text-muted" id="humidity-note">Leave blank to use NASA data</small>
+                            </div>
+                        </div>
+
+                        <button type="button" class="btn btn-success w-100" onclick="getRecommendations()">
+                            <i class="fas fa-magic me-2"></i>Get AI Recommendations
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-robot me-2"></i>Recommendations</h5>
+                </div>
+                <div class="card-body" id="recommendationsArea">
+                    <div class="text-center text-muted">
+                        <i class="fas fa-leaf fa-3x mb-3"></i>
+                        <p>Fill in your location and soil details to get personalized crop recommendations powered by NASA data and AI.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let currentLanguage = 'en';
+
+const translations = {
+    'en': {
+        'cultivate-title': 'Cultivate',
+        'cultivate-desc': 'Get AI-powered crop recommendations based on your location and conditions',
+        'sms-test': 'Test SMS',
+        'nitrogen-label': 'Nitrogen (N)',
+        'phosphorus-label': 'Phosphorus (P)',
+        'potassium-label': 'Potassium (K)',
+        'ph-label': 'pH Level',
+        'temperature-label': 'Temperature (°C)',
+        'humidity-label': 'Humidity (%)',
+        'temp-note': 'Leave blank to use NASA data',
+        'humidity-note': 'Leave blank to use NASA data'
+    },
+    'hi': {
+        'cultivate-title': 'कृषि',
+        'cultivate-desc': 'अपने स्थान और परिस्थितियों के आधार पर AI-संचालित फसल सिफारिशें प्राप्त करें',
+        'sms-test': 'SMS परीक्षण',
+        'nitrogen-label': 'नाइट्रोजन (N)',
+        'phosphorus-label': 'फास्फोरस (P)',
+        'potassium-label': 'पोटेशियम (K)',
+        'ph-label': 'pH स्तर',
+        'temperature-label': 'तापमान (°C)',
+        'humidity-label': 'आर्द्रता (%)',
+        'temp-note': 'NASA डेटा का उपयोग करने के लिए खाली छोड़ें',
+        'humidity-note': 'NASA डेटा का उपयोग करने के लिए खाली छोड़ें'
+    },
+    'te': {
+        'cultivate-title': 'వ్యవసాయం',
+        'cultivate-desc': 'మీ స్థానం మరియు పరిస్థితుల ఆధారంగా AI-శక్తితో కూడిన పంట సిఫార్సులను పొందండి',
+        'sms-test': 'SMS పరీక్ష',
+        'nitrogen-label': 'నైట్రోజన్ (N)',
+        'phosphorus-label': 'ఫాస్ఫరస్ (P)',
+        'potassium-label': 'పొటాషియం (K)',
+        'ph-label': 'pH స్థాయి',
+        'temperature-label': 'ఉష్ణోగ్రత (°C)',
+        'humidity-label': 'తేమ (%)',
+        'temp-note': 'NASA డేటాను ఉపయోగించడానికి ఖాళీగా వదిలేయండి',
+        'humidity-note': 'NASA డేటాను ఉపయోగించడానికి ఖాళీగా వదిలేయండి'
+    },
+    'ta': {
+        'cultivate-title': 'விவசாயம்',
+        'cultivate-desc': 'உங்கள் இடம் மற்றும் நிலைமைகளின் அடிப்படையில் AI-இயக்கிய பயிர் பரிந்துரைகளைப் பெறுங்கள்',
+        'sms-test': 'SMS சோதனை',
+        'nitrogen-label': 'நைட்ரஜன் (N)',
+        'phosphorus-label': 'பாஸ்பரஸ் (P)',
+        'potassium-label': 'பொட்டாசியம் (K)',
+        'ph-label': 'pH நிலை',
+        'temperature-label': 'வெப்பநிலை (°C)',
+        'humidity-label': 'ஈரப்பதம் (%)',
+        'temp-note': 'NASA தரவைப் பயன்படுத்த காலியாக விடுங்கள்',
+        'humidity-note': 'NASA தரவைப் பயன்படுத்த காலியாக விடுங்கள்'
+    },
+    'kn': {
+        'cultivate-title': 'ಕೃಷಿ',
+        'cultivate-desc': 'ನಿಮ್ಮ ಸ್ಥಳ ಮತ್ತು ಪರಿಸ್ಥಿತಿಗಳ ಆಧಾರದ ಮೇಲೆ AI-ಚಾಲಿತ ಬೆಳೆ ಶಿಫಾರಸುಗಳನ್ನು ಪಡೆಯಿರಿ',
+        'sms-test': 'SMS ಪರೀಕ್ಷೆ',
+        'nitrogen-label': 'ನೈಟ್ರೋಜನ್ (N)',
+        'phosphorus-label': 'ಫಾಸ್ಫರಸ್ (P)',
+        'potassium-label': 'ಪೊಟ್ಯಾಸಿಯಮ್ (K)',
+        'ph-label': 'pH ಮಟ್ಟ',
+        'temperature-label': 'ತಾಪಮಾನ (°C)',
+        'humidity-label': 'ಆರ್ದ್ರತೆ (%)',
+        'temp-note': 'NASA ಡೇಟಾವನ್ನು ಬಳಸಲು ಖಾಲಿ ಬಿಡಿ',
+        'humidity-note': 'NASA ಡೇಟಾವನ್ನು ಬಳಸಲು ಖಾಲಿ ಬಿಡಿ'
+    }
+};
+
+function changeLanguage() {
+    const selectedLanguage = document.getElementById('languageSelect').value;
+    currentLanguage = selectedLanguage;
+    
+    // Update all translatable elements
+    for (const [key, value] of Object.entries(translations[selectedLanguage])) {
+        const element = document.getElementById(key);
+        if (element) {
+            element.textContent = value;
+        }
+    }
+}
+
+function testSMS() {
+    const phoneNumber = prompt('Enter your phone number for SMS test:');
+    if (!phoneNumber) return;
+    
+    const message = currentLanguage === 'en' ? 'Test message from Smart Farming App' : 'स्मार्ट कृषि ऐप से परीक्षण संदेश';
+    
+    fetch('/api/test_sms', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            phone_number: phoneNumber,
+            message: message,
+            language: currentLanguage
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.status === 'success') {
+            alert('SMS sent successfully!');
+        } else {
+            alert('SMS failed: ' + data.message);
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('Error sending SMS');
+    });
+}
+
+function detectLocation() {
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(function(position) {
+            const lat = position.coords.latitude;
+            const lon = position.coords.longitude;
+            
+            document.getElementById('latitude').value = lat;
+            document.getElementById('longitude').value = lon;
+            
+            // Use reverse geocoding to get location name
+            document.getElementById('location').value = `${lat.toFixed(4)}, ${lon.toFixed(4)}`;
+            
+            alert('Location detected successfully!');
+        }, function(error) {
+            alert('Unable to detect location. Please enter manually.');
+        });
+    } else {
+        alert('Geolocation is not supported by this browser.');
+    }
+}
+
+function getRecommendations() {
+    const location = document.getElementById('location').value;
+    const soilType = document.getElementById('soilType').value;
+    const lat = document.getElementById('latitude').value || 0;
+    const lon = document.getElementById('longitude').value || 0;
+    const nitrogen = document.getElementById('nitrogen').value || 50;
+    const phosphorus = document.getElementById('phosphorus').value || 30;
+    const potassium = document.getElementById('potassium').value || 40;
+    const ph = document.getElementById('ph').value || 6.5;
+    const temperature = document.getElementById('temperature').value || '';
+    const humidity = document.getElementById('humidity').value || '';
+    
+    if (!location || !soilType) {
+        alert('Please fill in location and soil type.');
+        return;
+    }
+    
+    const recommendationsArea = document.getElementById('recommendationsArea');
+    recommendationsArea.innerHTML = `
+        <div class="text-center">
+            <div class="spinner-border text-success" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="mt-2">Getting ML + AI recommendations...</p>
+        </div>
+    `;
+    
+    // Prepare form data
+    const formData = new FormData();
+    formData.append('location', location);
+    formData.append('latitude', lat);
+    formData.append('longitude', lon);
+    formData.append('soil_type', soilType);
+    formData.append('nitrogen', nitrogen);
+    formData.append('phosphorus', phosphorus);
+    formData.append('potassium', potassium);
+    formData.append('ph', ph);
+    if (temperature) formData.append('temperature', temperature);
+    if (humidity) formData.append('humidity', humidity);
+    
+    // Call backend API
+    fetch('/farmer/get_crop_recommendation', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.status === 'success') {
+            displayRecommendations(data);
+        } else {
+            recommendationsArea.innerHTML = `
+                <div class="alert alert-danger">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    Error: ${data.message}
+                </div>
+            `;
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        recommendationsArea.innerHTML = `
+            <div class="alert alert-danger">
+                <i class="fas fa-exclamation-triangle me-2"></i>
+                Failed to get recommendations. Please try again.
+            </div>
+        `;
+    });
+}
+
+function displayRecommendations(data) {
+    const recommendationsArea = document.getElementById('recommendationsArea');
+    let html = '';
+    
+    // Display ML Recommendations
+    if (data.ml_recommendation && data.ml_recommendation.status === 'success') {
+        html += '<h6 class="mb-3"><i class="fas fa-robot me-2"></i>ML Model Predictions:</h6>';
+        data.ml_recommendation.recommended_crops.forEach((crop, index) => {
+            const confidence = Math.round(data.ml_recommendation.confidence_scores[index] * 100);
+            const confidenceColor = confidence >= 80 ? 'success' : confidence >= 60 ? 'warning' : 'danger';
+            html += `
+                <div class="card mb-2">
+                    <div class="card-body py-2">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-0">${crop}</h6>
+                                <small class="text-muted">ML Model Prediction</small>
+                            </div>
+                            <span class="badge bg-${confidenceColor}">${confidence}%</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+    }
+    
+    // Display AI Recommendations
+    if (data.ai_recommendation) {
+        html += '<h6 class="mb-3 mt-4"><i class="fas fa-brain me-2"></i>AI Analysis:</h6>';
+        html += `<div class="card"><div class="card-body"><pre style="white-space: pre-wrap; font-family: inherit;">${data.ai_recommendation}</pre></div></div>`;
+    }
+    
+    // Display NASA Data
+    if (data.nasa_data && data.nasa_data.status === 'success') {
+        html += `
+            <div class="alert alert-info mt-3">
+                <i class="fas fa-satellite me-2"></i>
+                <small><strong>NASA Data:</strong> Temperature: ${data.nasa_data.temperature}°C, Humidity: ${data.nasa_data.humidity}%, Rainfall: ${data.nasa_data.rainfall}mm</small>
+            </div>
+        `;
+    }
+    
+    recommendationsArea.innerHTML = html;
+}
+</script>
+{% endblock %}

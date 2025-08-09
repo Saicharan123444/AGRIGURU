@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Buyer Dashboard - Smart Farming Assistant{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h1><i class="fas fa-shopping-cart me-2 text-info"></i>Buyer Dashboard</h1>
+                    <p class="text-muted mb-0">Welcome back, {{ session.get('user_name', 'Buyer') }}!</p>
+                </div>
+                <div>
+                    <span class="badge bg-info fs-6">{{ session.get('location', 'Location') }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Feature Cards -->
+    <div class="row mb-4">
+        <div class="col-md-4 mb-3">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fas fa-search fa-3x text-primary mb-3"></i>
+                    <h5 class="card-title">Browse Crops</h5>
+                    <p class="card-text">Discover fresh crops from local farmers</p>
+                    <a href="/buyer/browse_crops" class="btn btn-primary">Browse Now</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fas fa-handshake fa-3x text-success mb-3"></i>
+                    <h5 class="card-title">Make Offers</h5>
+                    <p class="card-text">Submit offers to farmers directly</p>
+                    <a href="/buyer/browse_crops" class="btn btn-success">Make Offer</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fas fa-list-alt fa-3x text-warning mb-3"></i>
+                    <h5 class="card-title">My Offers</h5>
+                    <p class="card-text">Track all your submitted offers</p>
+                    <a href="/buyer/my_offers" class="btn btn-warning">View Offers</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-4 mb-3">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fas fa-comments fa-3x text-info mb-3"></i>
+                    <h5 class="card-title">Posts</h5>
+                    <p class="card-text">Connect with the farming community</p>
+                    <a href="/buyer/posts" class="btn btn-info">View Posts</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fas fa-star fa-3x text-secondary mb-3"></i>
+                    <h5 class="card-title">Feedback</h5>
+                    <p class="card-text">Rate and review your purchases</p>
+                    <a href="/buyer/feedback" class="btn btn-secondary">Give Feedback</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fas fa-user-circle fa-3x text-dark mb-3"></i>
+                    <h5 class="card-title">Profile</h5>
+                    <p class="card-text">Manage your account settings</p>
+                    <a href="/buyer/profile" class="btn btn-dark">View Profile</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

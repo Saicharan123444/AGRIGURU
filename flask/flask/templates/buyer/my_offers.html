@@ -1,0 +1,278 @@
+{% extends "base.html" %}
+
+{% block title %}My Offers - Smart Farming Assistant{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h1><i class="fas fa-handshake me-2 text-primary"></i>My Offers</h1>
+                    <p class="text-muted mb-0">Track your offers and negotiations</p>
+                </div>
+                <a href="/buyer/dashboard" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <ul class="nav nav-tabs card-header-tabs" id="offerTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="pending-tab" data-bs-toggle="tab" data-bs-target="#pending" type="button" role="tab">
+                                <i class="fas fa-clock me-2"></i>Pending (3)
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="accepted-tab" data-bs-toggle="tab" data-bs-target="#accepted" type="button" role="tab">
+                                <i class="fas fa-check-circle me-2"></i>Accepted (2)
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="rejected-tab" data-bs-toggle="tab" data-bs-target="#rejected" type="button" role="tab">
+                                <i class="fas fa-times-circle me-2"></i>Rejected (1)
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+                <div class="card-body">
+                    <div class="tab-content" id="offerTabContent">
+                        <!-- Pending Offers -->
+                        <div class="tab-pane fade show active" id="pending" role="tabpanel">
+                            <div class="row">
+                                <div class="col-md-4 mb-3">
+                                    <div class="card offer-card">
+                                        <div class="card-body">
+                                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                                <h6 class="card-title mb-0">Fresh Tomatoes</h6>
+                                                <span class="badge bg-warning">Pending</span>
+                                            </div>
+                                            <p class="card-text">
+                                                <strong>Quantity:</strong> 25 kg<br>
+                                                <strong>Offered Price:</strong> ₹42/kg<br>
+                                                <strong>Total:</strong> ₹1,050
+                                            </p>
+                                            <small class="text-muted">
+                                                <i class="fas fa-user me-1"></i>Farmer: Raj Patel<br>
+                                                <i class="fas fa-calendar me-1"></i>Submitted: 2 hours ago
+                                            </small>
+                                            <div class="mt-3">
+                                                <button class="btn btn-sm btn-outline-primary me-2" onclick="viewOfferDetails('offer1')">
+                                                    <i class="fas fa-eye me-1"></i>Details
+                                                </button>
+                                                <button class="btn btn-sm btn-outline-danger" onclick="cancelOffer('offer1')">
+                                                    <i class="fas fa-times me-1"></i>Cancel
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4 mb-3">
+                                    <div class="card offer-card">
+                                        <div class="card-body">
+                                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                                <h6 class="card-title mb-0">Organic Wheat</h6>
+                                                <span class="badge bg-warning">Pending</span>
+                                            </div>
+                                            <p class="card-text">
+                                                <strong>Quantity:</strong> 100 kg<br>
+                                                <strong>Offered Price:</strong> ₹23/kg<br>
+                                                <strong>Total:</strong> ₹2,300
+                                            </p>
+                                            <small class="text-muted">
+                                                <i class="fas fa-user me-1"></i>Farmer: Priya Singh<br>
+                                                <i class="fas fa-calendar me-1"></i>Submitted: 1 day ago
+                                            </small>
+                                            <div class="mt-3">
+                                                <button class="btn btn-sm btn-outline-primary me-2" onclick="viewOfferDetails('offer2')">
+                                                    <i class="fas fa-eye me-1"></i>Details
+                                                </button>
+                                                <button class="btn btn-sm btn-outline-danger" onclick="cancelOffer('offer2')">
+                                                    <i class="fas fa-times me-1"></i>Cancel
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4 mb-3">
+                                    <div class="card offer-card">
+                                        <div class="card-body">
+                                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                                <h6 class="card-title mb-0">Red Onions</h6>
+                                                <span class="badge bg-info">Negotiating</span>
+                                            </div>
+                                            <p class="card-text">
+                                                <strong>Quantity:</strong> 50 kg<br>
+                                                <strong>Offered Price:</strong> ₹28/kg<br>
+                                                <strong>Total:</strong> ₹1,400
+                                            </p>
+                                            <small class="text-muted">
+                                                <i class="fas fa-user me-1"></i>Farmer: Kumar Das<br>
+                                                <i class="fas fa-calendar me-1"></i>Counter-offer received
+                                            </small>
+                                            <div class="mt-3">
+                                                <button class="btn btn-sm btn-primary me-2" onclick="viewNegotiation('offer3')">
+                                                    <i class="fas fa-comments me-1"></i>View Chat
+                                                </button>
+                                                <button class="btn btn-sm btn-outline-danger" onclick="cancelOffer('offer3')">
+                                                    <i class="fas fa-times me-1"></i>Cancel
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Accepted Offers -->
+                        <div class="tab-pane fade" id="accepted" role="tabpanel">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <div class="card offer-card border-success">
+                                        <div class="card-body">
+                                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                                <h6 class="card-title mb-0">Basmati Rice</h6>
+                                                <span class="badge bg-success">Accepted</span>
+                                            </div>
+                                            <p class="card-text">
+                                                <strong>Quantity:</strong> 75 kg<br>
+                                                <strong>Final Price:</strong> ₹55/kg<br>
+                                                <strong>Total:</strong> ₹4,125
+                                            </p>
+                                            <small class="text-muted">
+                                                <i class="fas fa-user me-1"></i>Farmer: Amit Kumar<br>
+                                                <i class="fas fa-calendar me-1"></i>Accepted: 3 days ago<br>
+                                                <i class="fas fa-truck me-1"></i>Delivery: In Progress
+                                            </small>
+                                            <div class="mt-3">
+                                                <button class="btn btn-sm btn-success me-2" onclick="trackOrder('order1')">
+                                                    <i class="fas fa-map-marker-alt me-1"></i>Track Order
+                                                </button>
+                                                <button class="btn btn-sm btn-outline-primary" onclick="contactFarmer('farmer1')">
+                                                    <i class="fas fa-phone me-1"></i>Contact
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <div class="card offer-card border-success">
+                                        <div class="card-body">
+                                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                                <h6 class="card-title mb-0">Green Chilies</h6>
+                                                <span class="badge bg-success">Completed</span>
+                                            </div>
+                                            <p class="card-text">
+                                                <strong>Quantity:</strong> 10 kg<br>
+                                                <strong>Final Price:</strong> ₹80/kg<br>
+                                                <strong>Total:</strong> ₹800
+                                            </p>
+                                            <small class="text-muted">
+                                                <i class="fas fa-user me-1"></i>Farmer: Meera Joshi<br>
+                                                <i class="fas fa-calendar me-1"></i>Delivered: 1 week ago<br>
+                                                <i class="fas fa-check me-1"></i>Payment: Completed
+                                            </small>
+                                            <div class="mt-3">
+                                                <button class="btn btn-sm btn-warning me-2" onclick="rateFarmer('farmer2')">
+                                                    <i class="fas fa-star me-1"></i>Rate & Review
+                                                </button>
+                                                <button class="btn btn-sm btn-outline-success" onclick="reorder('order2')">
+                                                    <i class="fas fa-redo me-1"></i>Reorder
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Rejected Offers -->
+                        <div class="tab-pane fade" id="rejected" role="tabpanel">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <div class="card offer-card border-danger">
+                                        <div class="card-body">
+                                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                                <h6 class="card-title mb-0">Sweet Corn</h6>
+                                                <span class="badge bg-danger">Rejected</span>
+                                            </div>
+                                            <p class="card-text">
+                                                <strong>Quantity:</strong> 30 kg<br>
+                                                <strong>Offered Price:</strong> ₹35/kg<br>
+                                                <strong>Total:</strong> ₹1,050
+                                            </p>
+                                            <small class="text-muted">
+                                                <i class="fas fa-user me-1"></i>Farmer: Ravi Sharma<br>
+                                                <i class="fas fa-calendar me-1"></i>Rejected: 2 days ago<br>
+                                                <i class="fas fa-comment me-1"></i>Reason: Price too low
+                                            </small>
+                                            <div class="mt-3">
+                                                <button class="btn btn-sm btn-primary me-2" onclick="makeNewOffer('crop1')">
+                                                    <i class="fas fa-plus me-1"></i>New Offer
+                                                </button>
+                                                <button class="btn btn-sm btn-outline-info" onclick="findSimilar('sweet_corn')">
+                                                    <i class="fas fa-search me-1"></i>Find Similar
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function viewOfferDetails(offerId) {
+    alert('Viewing details for offer: ' + offerId);
+}
+
+function cancelOffer(offerId) {
+    if (confirm('Are you sure you want to cancel this offer?')) {
+        alert('Offer cancelled: ' + offerId);
+    }
+}
+
+function viewNegotiation(offerId) {
+    alert('Opening negotiation chat for: ' + offerId);
+}
+
+function trackOrder(orderId) {
+    alert('Tracking order: ' + orderId);
+}
+
+function contactFarmer(farmerId) {
+    alert('Contacting farmer: ' + farmerId);
+}
+
+function rateFarmer(farmerId) {
+    alert('Rate and review farmer: ' + farmerId);
+}
+
+function reorder(orderId) {
+    alert('Reordering from: ' + orderId);
+}
+
+function makeNewOffer(cropId) {
+    alert('Making new offer for: ' + cropId);
+}
+
+function findSimilar(cropType) {
+    alert('Finding similar crops: ' + cropType);
+}
+</script>
+{% endblock %}

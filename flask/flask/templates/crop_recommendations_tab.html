@@ -1,0 +1,65 @@
+{% extends "main_dashboard.html" %}
+
+{% block content %}
+<h2>Crop Recommendations</h2>
+<form id="crop-recommendation-form" onsubmit="getCropRecommendations(event)">
+    <label for="soil_type">Select Soil Type:</label>
+    <select id="soil_type" name="soil_type" required>
+        <option value="Loamy">Loamy</option>
+        <option value="Sandy">Sandy</option>
+        <option value="Clay">Clay</option>
+        <option value="Silty">Silty</option>
+    </select><br><br>
+
+    <label for="rainfall">Average Rainfall (mm):</label>
+    <input type="number" id="rainfall" name="rainfall" min="200" max="3000" value="900" required><br><br>
+
+    <label for="temperature">Average Temperature (°C):</label>
+    <input type="number" id="temperature" name="temperature" min="10" max="50" value="27" required><br><br>
+
+    <label for="location">Location:</label>
+    <input type="text" id="location" name="location" required><br><br>
+
+    <button type="submit">Get Recommendations</button>
+</form>
+
+<div id="recommendations-result" style="display: none;">
+    <h3>Top 3 Crop Recommendations</h3>
+    <pre id="recommendations-json"></pre>
+</div>
+
+<script>
+async function getCropRecommendations(event) {
+    event.preventDefault();
+    
+    const formData = new FormData(event.target);
+    const data = Object.fromEntries(formData);
+    
+    if (!data.location.trim()) {
+        alert('Please enter a location.');
+        return;
+    }
+
+    try {
+        const response = await fetch('/api/get_crop_recommendations', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(data)
+        });
+        
+        const result = await response.json();
+        
+        if (result.status === 'success') {
+            document.getElementById('recommendations-json').textContent = JSON.stringify(result.recommendations, null, 2);
+            document.getElementById('recommendations-result').style.display = 'block';
+        } else {
+            alert('Error: ' + result.message);
+        }
+    } catch (error) {
+        alert('Error getting recommendations: ' + error.message);
+    }
+}
+</script>
+{% endblock %}

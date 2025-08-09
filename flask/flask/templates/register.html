@@ -1,0 +1,472 @@
+{% extends "base.html" %}
+
+{% block title %}Register - Smart Farming Assistant{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="card shadow-lg border-0">
+                    <div class="card-header text-center py-4">
+                        <h2><i class="fas fa-user-plus me-2"></i>Create Account</h2>
+                        <p class="mb-0 text-muted">Join the Smart Farming community</p>
+                    </div>
+                    <div class="card-body p-4">
+                        <form method="POST" id="registerForm">
+                            <!-- User Type Selection -->
+                            <div class="mb-4">
+                                <label for="user_type" class="form-label">
+                                    <i class="fas fa-user-tag me-2"></i>I want to register as
+                                </label>
+                                <select class="form-select" id="user_type" name="user_type" required>
+                                    <option value="">Select your role</option>
+                                    <option value="farmer">
+                                        <i class="fas fa-tractor"></i> Farmer - Grow and sell crops
+                                    </option>
+                                    <option value="buyer">
+                                        <i class="fas fa-shopping-cart"></i> Buyer - Purchase fresh produce
+                                    </option>
+                                    <option value="agent">
+                                        <i class="fas fa-handshake"></i> Agent - Connect farmers and buyers
+                                    </option>
+                                    <option value="weekend_farmer">
+                                        <i class="fas fa-calendar-weekend"></i> Weekend Farmer - Small scale farming
+                                    </option>
+                                </select>
+                                <div class="form-text">
+                                    Choose the role that best describes your farming activities
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <!-- First Name -->
+                                <div class="col-md-6 mb-3">
+                                    <label for="first_name" class="form-label">
+                                        <i class="fas fa-user me-2"></i>First Name
+                                    </label>
+                                    <input type="text" class="form-control" id="first_name" name="first_name" required 
+                                           placeholder="Enter your first name">
+                                </div>
+
+                                <!-- Last Name -->
+                                <div class="col-md-6 mb-3">
+                                    <label for="last_name" class="form-label">
+                                        <i class="fas fa-user me-2"></i>Last Name
+                                    </label>
+                                    <input type="text" class="form-control" id="last_name" name="last_name" required 
+                                           placeholder="Enter your last name">
+                                </div>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="mb-3">
+                                <label for="email" class="form-label">
+                                    <i class="fas fa-envelope me-2"></i>Email Address
+                                </label>
+                                <input type="email" class="form-control" id="email" name="email" required 
+                                       placeholder="Enter your email address">
+                                <div class="form-text">
+                                    We'll use this for account verification and important updates
+                                </div>
+                            </div>
+
+                            <!-- Phone -->
+                            <div class="mb-3">
+                                <label for="phone" class="form-label">
+                                    <i class="fas fa-phone me-2"></i>Phone Number
+                                </label>
+                                <input type="tel" class="form-control" id="phone" name="phone" required 
+                                       placeholder="Enter your phone number">
+                                <div class="form-text">
+                                    Required for SMS notifications and communication
+                                </div>
+                            </div>
+
+                            <!-- Location -->
+                            <div class="mb-3">
+                                <label for="location" class="form-label">
+                                    <i class="fas fa-map-marker-alt me-2"></i>Location
+                                </label>
+                                <input type="text" class="form-control" id="location" name="location" required 
+                                       placeholder="City, State">
+                                <div class="form-text">
+                                    Helps connect you with local farmers and buyers
+                                </div>
+                            </div>
+
+                            <!-- Password -->
+                            <div class="mb-3">
+                                <label for="password" class="form-label">
+                                    <i class="fas fa-lock me-2"></i>Password
+                                </label>
+                                <div class="input-group">
+                                    <input type="password" class="form-control" id="password" name="password" required 
+                                           placeholder="Create a strong password">
+                                    <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                                <div class="form-text">
+                                    Minimum 8 characters with letters, numbers, and symbols
+                                </div>
+                                <div class="password-strength mt-1">
+                                    <div class="progress" style="height: 4px;">
+                                        <div class="progress-bar" id="passwordStrength" style="width: 0%"></div>
+                                    </div>
+                                    <small id="passwordStrengthText" class="text-muted"></small>
+                                </div>
+                            </div>
+
+                            <!-- Confirm Password -->
+                            <div class="mb-4">
+                                <label for="confirm_password" class="form-label">
+                                    <i class="fas fa-lock me-2"></i>Confirm Password
+                                </label>
+                                <input type="password" class="form-control" id="confirm_password" name="confirm_password" required 
+                                       placeholder="Confirm your password">
+                                <div class="invalid-feedback" id="passwordMismatch">
+                                    Passwords do not match
+                                </div>
+                            </div>
+
+                            <!-- Terms and Conditions -->
+                            <div class="mb-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="terms" name="terms" required>
+                                    <label class="form-check-label" for="terms">
+                                        I agree to the <a href="#" class="text-decoration-none">Terms of Service</a> 
+                                        and <a href="#" class="text-decoration-none">Privacy Policy</a>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Newsletter Subscription -->
+                            <div class="mb-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="newsletter" name="newsletter">
+                                    <label class="form-check-label" for="newsletter">
+                                        Subscribe to farming tips and market updates
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Register Button -->
+                            <div class="d-grid mb-3">
+                                <button type="submit" class="btn btn-primary btn-lg" id="registerBtn">
+                                    <i class="fas fa-user-plus me-2"></i>Create Account
+                                </button>
+                            </div>
+
+                            <!-- Divider -->
+                            <hr class="my-4">
+
+                            <!-- Login Link -->
+                            <div class="text-center">
+                                <p class="mb-0">Already have an account?</p>
+                                <a href="{{ url_for('login') }}" class="btn btn-outline-primary">
+                                    <i class="fas fa-sign-in-alt me-2"></i>Sign In
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Role Benefits Cards -->
+                <div class="row g-3 mt-4">
+                    <div class="col-md-6">
+                        <div class="card bg-success bg-opacity-10 border-success border-opacity-25">
+                            <div class="card-body text-center">
+                                <i class="fas fa-tractor text-success mb-2" style="font-size: 2rem;"></i>
+                                <h6 class="text-success mb-2">For Farmers</h6>
+                                <small class="text-muted">
+                                    AI-powered crop recommendations, weather insights, and direct market access
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card bg-info bg-opacity-10 border-info border-opacity-25">
+                            <div class="card-body text-center">
+                                <i class="fas fa-shopping-cart text-info mb-2" style="font-size: 2rem;"></i>
+                                <h6 class="text-info mb-2">For Buyers</h6>
+                                <small class="text-muted">
+                                    Direct purchase from farmers, quality assurance, and seasonal availability
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Password toggle functionality
+    const togglePassword = document.getElementById('togglePassword');
+    const passwordField = document.getElementById('password');
+    
+    togglePassword.addEventListener('click', function() {
+        const type = passwordField.getAttribute('type') === 'password' ? 'text' : 'password';
+        passwordField.setAttribute('type', type);
+        
+        const icon = this.querySelector('i');
+        icon.classList.toggle('fa-eye');
+        icon.classList.toggle('fa-eye-slash');
+    });
+
+    // Password strength indicator
+    const passwordInput = document.getElementById('password');
+    const strengthBar = document.getElementById('passwordStrength');
+    const strengthText = document.getElementById('passwordStrengthText');
+    
+    passwordInput.addEventListener('input', function() {
+        const password = this.value;
+        const strength = calculatePasswordStrength(password);
+        
+        strengthBar.style.width = strength.percentage + '%';
+        strengthBar.className = 'progress-bar ' + strength.colorClass;
+        strengthText.textContent = strength.text;
+        strengthText.className = 'text-' + strength.textColor;
+    });
+
+    function calculatePasswordStrength(password) {
+        let score = 0;
+        if (password.length >= 8) score += 25;
+        if (/[a-z]/.test(password)) score += 25;
+        if (/[A-Z]/.test(password)) score += 25;
+        if (/[0-9]/.test(password)) score += 12.5;
+        if (/[^A-Za-z0-9]/.test(password)) score += 12.5;
+        
+        if (score < 25) return { percentage: score, colorClass: 'bg-danger', textColor: 'danger', text: 'Weak' };
+        if (score < 50) return { percentage: score, colorClass: 'bg-warning', textColor: 'warning', text: 'Fair' };
+        if (score < 75) return { percentage: score, colorClass: 'bg-info', textColor: 'info', text: 'Good' };
+        return { percentage: score, colorClass: 'bg-success', textColor: 'success', text: 'Strong' };
+    }
+
+    // Password confirmation validation
+    const confirmPasswordInput = document.getElementById('confirm_password');
+    const passwordMismatch = document.getElementById('passwordMismatch');
+    
+    function validatePasswordMatch() {
+        const password = passwordInput.value;
+        const confirmPassword = confirmPasswordInput.value;
+        
+        if (confirmPassword && password !== confirmPassword) {
+            confirmPasswordInput.classList.add('is-invalid');
+            passwordMismatch.style.display = 'block';
+        } else {
+            confirmPasswordInput.classList.remove('is-invalid');
+            passwordMismatch.style.display = 'none';
+        }
+    }
+    
+    passwordInput.addEventListener('input', validatePasswordMatch);
+    confirmPasswordInput.addEventListener('input', validatePasswordMatch);
+
+    // Phone number formatting
+    const phoneInput = document.getElementById('phone');
+    phoneInput.addEventListener('input', function() {
+        let value = this.value.replace(/\D/g, '');
+        if (value.length >= 6) {
+            value = value.replace(/(\d{3})(\d{3})(\d{4})/, '($1) $2-$3');
+        } else if (value.length >= 3) {
+            value = value.replace(/(\d{3})(\d{0,3})/, '($1) $2');
+        }
+        this.value = value;
+    });
+
+    // Form validation and submission
+    const registerForm = document.getElementById('registerForm');
+    const registerBtn = document.getElementById('registerBtn');
+    
+    registerForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Validate all required fields
+        const requiredFields = this.querySelectorAll('[required]');
+        let allValid = true;
+        
+        requiredFields.forEach(field => {
+            if (!field.value.trim()) {
+                field.classList.add('is-invalid');
+                allValid = false;
+            } else {
+                field.classList.remove('is-invalid');
+                field.classList.add('is-valid');
+            }
+        });
+        
+        // Check password match
+        if (passwordInput.value !== confirmPasswordInput.value) {
+            confirmPasswordInput.classList.add('is-invalid');
+            allValid = false;
+        }
+        
+        // Check terms acceptance
+        const termsCheckbox = document.getElementById('terms');
+        if (!termsCheckbox.checked) {
+            showAlert('Please accept the Terms of Service and Privacy Policy', 'warning');
+            allValid = false;
+        }
+        
+        if (!allValid) {
+            showAlert('Please fill in all required fields correctly', 'danger');
+            return;
+        }
+        
+        // Show loading state
+        const originalText = registerBtn.innerHTML;
+        registerBtn.innerHTML = '<span class="loading-spinner me-2"></span>Creating Account...';
+        registerBtn.disabled = true;
+        
+        // Simulate form submission (replace with actual form submission)
+        setTimeout(() => {
+            // For demo purposes - replace with actual form submission
+            this.submit();
+        }, 1000);
+    });
+
+    // Auto-fill user type from URL parameter
+    const urlParams = new URLSearchParams(window.location.search);
+    const typeParam = urlParams.get('type');
+    if (typeParam) {
+        document.getElementById('user_type').value = typeParam;
+    }
+
+    function showAlert(message, type) {
+        const alertDiv = document.createElement('div');
+        alertDiv.className = `alert alert-${type} alert-dismissible fade show`;
+        alertDiv.innerHTML = `
+            ${message}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        `;
+        
+        const cardBody = document.querySelector('.card-body');
+        cardBody.insertBefore(alertDiv, cardBody.firstChild);
+        
+        // Auto dismiss after 5 seconds
+        setTimeout(() => {
+            if (alertDiv.parentNode) {
+                alertDiv.remove();
+            }
+        }, 5000);
+    }
+
+    // Real-time validation for email
+    const emailInput = document.getElementById('email');
+    emailInput.addEventListener('blur', function() {
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (this.value && !emailPattern.test(this.value)) {
+            this.classList.add('is-invalid');
+        } else if (this.value) {
+            this.classList.remove('is-invalid');
+            this.classList.add('is-valid');
+        }
+    });
+
+    // Location autocomplete (placeholder for future enhancement)
+    const locationInput = document.getElementById('location');
+    locationInput.addEventListener('input', function() {
+        // Placeholder for location autocomplete functionality
+        // Can be enhanced with Google Places API or similar
+    });
+});
+</script>
+
+<style>
+.card {
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.95);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary-green);
+    box-shadow: 0 0 0 0.2rem rgba(76, 175, 80, 0.25);
+}
+
+.input-group .btn-outline-secondary {
+    border-color: #E0E0E0;
+    color: #6c757d;
+}
+
+.input-group .btn-outline-secondary:hover {
+    background-color: var(--primary-green);
+    border-color: var(--primary-green);
+    color: white;
+}
+
+.password-strength {
+    margin-top: 0.25rem;
+}
+
+.progress {
+    background-color: #f8f9fa;
+}
+
+.form-control.is-invalid {
+    border-color: #dc3545;
+    box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+}
+
+.form-control.is-valid {
+    border-color: var(--primary-green);
+    box-shadow: 0 0 0 0.2rem rgba(76, 175, 80, 0.25);
+}
+
+.btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* Role benefits cards */
+.card {
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* Loading spinner */
+.loading-spinner {
+    display: inline-block;
+    width: 1rem;
+    height: 1rem;
+    border: 0.125rem solid currentColor;
+    border-right: 0.125rem solid transparent;
+    border-radius: 50%;
+    animation: spin 0.75s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Responsive adjustments */
+@media (max-width: 576px) {
+    .container {
+        padding: 1rem;
+    }
+    
+    .card-body {
+        padding: 2rem 1.5rem;
+    }
+    
+    .btn-lg {
+        padding: 0.75rem 1.25rem;
+        font-size: 1rem;
+    }
+    
+    .row .col-md-6 {
+        margin-bottom: 1rem;
+    }
+}
+</style>
+{% endblock %}

@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}Page Not Found - Smart Farming{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8 text-center">
+            <div class="error-template">
+                <h1 class="display-1 text-primary">404</h1>
+                <h2 class="mb-4">Oops! Page Not Found</h2>
+                <div class="error-details mb-4">
+                    <p class="text-muted">
+                        Sorry, the page you are looking for could not be found. It might have been moved, 
+                        deleted, or you entered the wrong URL.
+                    </p>
+                </div>
+                <div class="error-actions">
+                    <a href="{{ url_for('index') }}" class="btn btn-primary btn-lg me-3">
+                        <i class="fas fa-home me-2"></i>Go Home
+                    </a>
+                    <a href="javascript:history.back()" class="btn btn-outline-secondary btn-lg">
+                        <i class="fas fa-arrow-left me-2"></i>Go Back
+                    </a>
+                </div>
+                
+                <!-- Popular links -->
+                <div class="mt-5">
+                    <h5>Popular Pages</h5>
+                    <div class="list-group list-group-horizontal-md justify-content-center">
+                        <a href="{{ url_for('login') }}" class="list-group-item list-group-item-action">
+                            <i class="fas fa-sign-in-alt me-2"></i>Login
+                        </a>
+                        <a href="{{ url_for('register') }}" class="list-group-item list-group-item-action">
+                            <i class="fas fa-user-plus me-2"></i>Register
+                        </a>
+                        <a href="{{ url_for('market_trends') }}" class="list-group-item list-group-item-action">
+                            <i class="fas fa-chart-line me-2"></i>Market Trends
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.error-template {
+    padding: 40px 15px;
+    text-align: center;
+}
+
+.error-template h1 {
+    font-size: 200px;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+.error-template h2 {
+    color: #333;
+}
+
+.error-details {
+    font-size: 16px;
+}
+
+.error-actions {
+    margin-top: 15px;
+    margin-bottom: 20px;
+}
+
+.list-group-horizontal-md .list-group-item {
+    border-radius: 0.375rem;
+    margin: 0 5px;
+}
+
+@media (max-width: 768px) {
+    .error-template h1 {
+        font-size: 120px;
+    }
+    
+    .list-group-horizontal-md {
+        flex-direction: column !important;
+    }
+    
+    .list-group-horizontal-md .list-group-item {
+        margin: 5px 0;
+    }
+}
+</style>
+{% endblock %}

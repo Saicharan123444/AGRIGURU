@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+
+{% block title %}Browse Crops - Smart Farming Assistant{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h1><i class="fas fa-search me-2 text-primary"></i>Browse Crops</h1>
+                    <p class="text-muted mb-0">Find fresh produce directly from farmers</p>
+                </div>
+                <a href="/buyer/dashboard" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <div class="input-group">
+                <input type="text" class="form-control" placeholder="Search crops..." id="searchInput">
+                <button class="btn btn-primary" type="button">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <select class="form-select" id="categoryFilter">
+                <option value="">All Categories</option>
+                <option value="vegetables">Vegetables</option>
+                <option value="fruits">Fruits</option>
+                <option value="grains">Grains</option>
+                <option value="spices">Spices</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="row" id="cropListings">
+        <div class="col-md-4 mb-4">
+            <div class="card crop-card">
+                <img src="https://via.placeholder.com/300x200/4CAF50/white?text=Tomatoes" class="card-img-top" alt="Tomatoes">
+                <div class="card-body">
+                    <h5 class="card-title">Fresh Tomatoes</h5>
+                    <p class="card-text">Premium quality tomatoes from organic farm</p>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="h5 text-success mb-0">₹45/kg</span>
+                        <span class="badge bg-success">Available: 50kg</span>
+                    </div>
+                    <div class="mb-2">
+                        <small class="text-muted">
+                            <i class="fas fa-user me-1"></i>Farmer: Raj Patel
+                        </small>
+                    </div>
+                    <div class="mb-3">
+                        <small class="text-muted">
+                            <i class="fas fa-map-marker-alt me-1"></i>Location: Gujarat
+                        </small>
+                    </div>
+                    <button class="btn btn-primary w-100" onclick="makeOffer('tomatoes')">
+                        <i class="fas fa-handshake me-2"></i>Make Offer
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card crop-card">
+                <img src="https://via.placeholder.com/300x200/FF9800/white?text=Wheat" class="card-img-top" alt="Wheat">
+                <div class="card-body">
+                    <h5 class="card-title">Organic Wheat</h5>
+                    <p class="card-text">High-quality wheat grains, pesticide-free</p>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="h5 text-success mb-0">₹25/kg</span>
+                        <span class="badge bg-success">Available: 200kg</span>
+                    </div>
+                    <div class="mb-2">
+                        <small class="text-muted">
+                            <i class="fas fa-user me-1"></i>Farmer: Priya Singh
+                        </small>
+                    </div>
+                    <div class="mb-3">
+                        <small class="text-muted">
+                            <i class="fas fa-map-marker-alt me-1"></i>Location: Punjab
+                        </small>
+                    </div>
+                    <button class="btn btn-primary w-100" onclick="makeOffer('wheat')">
+                        <i class="fas fa-handshake me-2"></i>Make Offer
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card crop-card">
+                <img src="https://via.placeholder.com/300x200/9C27B0/white?text=Onions" class="card-img-top" alt="Onions">
+                <div class="card-body">
+                    <h5 class="card-title">Red Onions</h5>
+                    <p class="card-text">Fresh red onions, perfect for cooking</p>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="h5 text-success mb-0">₹30/kg</span>
+                        <span class="badge bg-success">Available: 100kg</span>
+                    </div>
+                    <div class="mb-2">
+                        <small class="text-muted">
+                            <i class="fas fa-user me-1"></i>Farmer: Kumar Das
+                        </small>
+                    </div>
+                    <div class="mb-3">
+                        <small class="text-muted">
+                            <i class="fas fa-map-marker-alt me-1"></i>Location: Maharashtra
+                        </small>
+                    </div>
+                    <button class="btn btn-primary w-100" onclick="makeOffer('onions')">
+                        <i class="fas fa-handshake me-2"></i>Make Offer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Make Offer Modal -->
+<div class="modal fade" id="offerModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Make an Offer</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="offerForm">
+                    <div class="mb-3">
+                        <label class="form-label">Quantity (kg)</label>
+                        <input type="number" class="form-control" id="offerQuantity" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Offered Price per kg (₹)</label>
+                        <input type="number" class="form-control" id="offerPrice" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Message (Optional)</label>
+                        <textarea class="form-control" id="offerMessage" rows="3"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" onclick="submitOffer()">Submit Offer</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function makeOffer(cropType) {
+    document.getElementById('offerModal').addEventListener('shown.bs.modal', function() {
+        document.getElementById('offerQuantity').focus();
+    });
+    new bootstrap.Modal(document.getElementById('offerModal')).show();
+}
+
+function submitOffer() {
+    const quantity = document.getElementById('offerQuantity').value;
+    const price = document.getElementById('offerPrice').value;
+    const message = document.getElementById('offerMessage').value;
+    
+    if (quantity && price) {
+        // Simulate offer submission
+        alert('Offer submitted successfully! The farmer will be notified.');
+        bootstrap.Modal.getInstance(document.getElementById('offerModal')).hide();
+        document.getElementById('offerForm').reset();
+    } else {
+        alert('Please fill in all required fields.');
+    }
+}
+
+// Search and filter functionality
+document.getElementById('searchInput').addEventListener('input', function() {
+    // Implement search logic here
+    console.log('Searching for:', this.value);
+});
+
+document.getElementById('categoryFilter').addEventListener('change', function() {
+    // Implement filter logic here
+    console.log('Filter by:', this.value);
+});
+</script>
+{% endblock %}

@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+
+{% block title %}Market Trends - Smart Farming Assistant{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h1><i class="fas fa-chart-line me-2 text-primary"></i>Market Trends</h1>
+                    <p class="text-muted mb-0">Current market prices and trends for agricultural products</p>
+                    {% if last_updated %}
+                    <small class="text-info"><i class="fas fa-clock me-1"></i>Last updated: {{ last_updated }}</small>
+                    {% endif %}
+                </div>
+                <div class="d-flex gap-2">
+                    <form method="POST" action="/farmer/update_market_data" style="display:inline;">
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-sync-alt me-2"></i>Update Prices
+                        </button>
+                    </form>
+                <a href="/farmer/dashboard" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4" id="marketSummary">
+        {% if market_data %}
+            {% for item in market_data[:4] %}
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="{% if item.Trend == 'Increasing' %}text-success{% elif item.Trend == 'Decreasing' %}text-danger{% else %}text-warning{% endif %}">₹{{ item.Price }}/{{ item.Unit }}</h5>
+                        <p class="mb-0">{{ item.Crop }}</p>
+                        <small class="{% if item.Trend == 'Increasing' %}text-success{% elif item.Trend == 'Decreasing' %}text-danger{% else %}text-warning{% endif %}">
+                            {% if item.Trend == 'Increasing' %}↑{% elif item.Trend == 'Decreasing' %}↓{% else %}→{% endif %} {{ item.Trend }}
+                        </small>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="text-success">₹45/kg</h5>
+                    <p class="mb-0">Tomatoes</p>
+                    <small class="text-success">↑ 5%</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="text-warning">₹25/kg</h5>
+                    <p class="mb-0">Wheat</p>
+                    <small class="text-warning">→ 0%</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="text-danger">₹30/kg</h5>
+                    <p class="mb-0">Onions</p>
+                    <small class="text-danger">↓ 3%</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="text-success">₹55/kg</h5>
+                    <p class="mb-0">Rice</p>
+                    <small class="text-success">↑ 2%</small>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Price Trends</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Crop</th>
+                                    <th>Current Price</th>
+                                    <th>Last Week</th>
+                                    <th>Change</th>
+                                    <th>Market</th>
+                                    <th>Demand</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% if market_data %}
+                                    {% for item in market_data %}
+                                    <tr>
+                                        <td><i class="fas fa-seedling me-2 {% if item.Trend == 'Increasing' %}text-success{% elif item.Trend == 'Decreasing' %}text-danger{% else %}text-warning{% endif %}"></i>{{ item.Crop }}</td>
+                                        <td>₹{{ item.Price }}/{{ item.Unit }}</td>
+                                        <td>₹{{ item.get('Previous_Price', item.Price) }}/{{ item.Unit }}</td>
+                                        <td>
+                                            <span class="badge {% if item.Trend == 'Increasing' %}bg-success{% elif item.Trend == 'Decreasing' %}bg-danger{% else %}bg-secondary{% endif %}">
+                                                {% if item.Trend == 'Increasing' %}
+                                                    +{{ ((item.Price - item.get('Previous_Price', item.Price)) / item.get('Previous_Price', item.Price) * 100) | round(1) }}%
+                                                {% elif item.Trend == 'Decreasing' %}
+                                                    {{ ((item.Price - item.get('Previous_Price', item.Price)) / item.get('Previous_Price', item.Price) * 100) | round(1) }}%
+                                                {% else %}
+                                                    0%
+                                                {% endif %}
+                                            </span>
+                                        </td>
+                                        <td>{{ item.get('Market', 'Local Market') }}</td>
+                                        <td>
+                                            <span class="badge {% if item.Trend == 'Increasing' %}bg-success{% elif item.Trend == 'Decreasing' %}bg-danger{% else %}bg-warning{% endif %}">
+                                                {% if item.Trend == 'Increasing' %}High{% elif item.Trend == 'Decreasing' %}Low{% else %}Medium{% endif %}
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                {% else %}
+                                <tr>
+                                    <td><i class="fas fa-seedling text-danger me-2"></i>Tomatoes</td>
+                                    <td>₹45/kg</td>
+                                    <td>₹43/kg</td>
+                                    <td><span class="badge bg-success">+4.7%</span></td>
+                                    <td>Local Market</td>
+                                    <td><span class="badge bg-success">High</span></td>
+                                </tr>
+                                <tr>
+                                    <td><i class="fas fa-seedling text-warning me-2"></i>Wheat</td>
+                                    <td>₹25/kg</td>
+                                    <td>₹25/kg</td>
+                                    <td><span class="badge bg-secondary">0%</span></td>
+                                    <td>Wholesale</td>
+                                    <td><span class="badge bg-warning">Medium</span></td>
+                                </tr>
+                                {% endif %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

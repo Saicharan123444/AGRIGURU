@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block title %}Profile - Smart Farming Assistant{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h1><i class="fas fa-user me-2 text-primary"></i>My Profile</h1>
+                    <p class="text-muted mb-0">Manage your account information</p>
+                </div>
+                <a href="/profile/edit" class="btn btn-primary">
+                    <i class="fas fa-edit me-2"></i>Edit Profile
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Personal Information</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-sm-3">
+                            <strong>Name:</strong>
+                        </div>
+                        <div class="col-sm-9">
+                            {{ user_data.name }}
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-sm-3">
+                            <strong>Email:</strong>
+                        </div>
+                        <div class="col-sm-9">
+                            {{ user_data.email }}
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-sm-3">
+                            <strong>Phone:</strong>
+                        </div>
+                        <div class="col-sm-9">
+                            {{ user_data.phone if user_data.phone else 'Not provided' }}
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-sm-3">
+                            <strong>Address:</strong>
+                        </div>
+                        <div class="col-sm-9">
+                            {{ user_data.address if user_data.address else 'Not provided' }}
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-sm-3">
+                            <strong>Role:</strong>
+                        </div>
+                        <div class="col-sm-9">
+                            <span class="badge bg-primary">{{ user_data.role.title() }}</span>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-sm-3">
+                            <strong>Member Since:</strong>
+                        </div>
+                        <div class="col-sm-9">
+                            {{ user_data.created_at }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Preferences</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <strong>Language:</strong>
+                        <span class="badge bg-info">{{ user_data.language.upper() if user_data.language else 'EN' }}</span>
+                    </div>
+                    <div class="mb-3">
+                        <strong>SMS Notifications:</strong>
+                        <span class="badge {{ 'bg-success' if user_data.sms_notifications else 'bg-secondary' }}">
+                            {{ 'Enabled' if user_data.sms_notifications else 'Disabled' }}
+                        </span>
+                    </div>
+                    <div class="mb-3">
+                        <strong>Email Notifications:</strong>
+                        <span class="badge {{ 'bg-success' if user_data.email_notifications else 'bg-secondary' }}">
+                            {{ 'Enabled' if user_data.email_notifications else 'Disabled' }}
+                        </span>
+                    </div>
+                    <div class="mb-3">
+                        <strong>Theme:</strong>
+                        <span class="badge bg-dark">{{ user_data.theme.title() if user_data.theme else 'Light' }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mt-3">
+                <div class="card-header">
+                    <h5 class="mb-0">Quick Actions</h5>
+                </div>
+                <div class="card-body">
+                    <a href="/settings" class="btn btn-outline-secondary btn-sm mb-2 w-100">
+                        <i class="fas fa-cog me-2"></i>Settings
+                    </a>
+                    <a href="/dashboard" class="btn btn-outline-primary btn-sm w-100">
+                        <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

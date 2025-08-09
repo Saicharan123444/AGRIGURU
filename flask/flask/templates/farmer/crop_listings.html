@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+
+{% block title %}My Crop Listings - Smart Farming{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2><i class="fas fa-seedling text-success me-2"></i>My Crop Listings</h2>
+                <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addListingModal">
+                    <i class="fas fa-plus me-2"></i>Add New Listing
+                </button>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ 'danger' if category == 'error' else category }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <div class="row">
+                {% if listings %}
+                    {% for listing in listings %}
+                        <div class="col-md-6 col-lg-4 mb-4">
+                            <div class="card h-100 shadow-sm">
+                                <div class="card-header bg-success text-white">
+                                    <h5 class="card-title mb-0">{{ listing.crop_name|title }}</h5>
+                                    <span class="badge bg-light text-dark">{{ listing.status|title }}</span>
+                                </div>
+                                <div class="card-body">
+                                    <p class="card-text">
+                                        <strong>Quantity:</strong> {{ listing.quantity }} kg<br>
+                                        <strong>Expected Price:</strong> ₹{{ listing.expected_price }}/kg<br>
+                                        <strong>Location:</strong> {{ listing.location or 'Not specified' }}<br>
+                                        <strong>Created:</strong> {{ listing.created_at[:10] }}
+                                    </p>
+                                    {% if listing.description %}
+                                        <p class="text-muted small">{{ listing.description }}</p>
+                                    {% endif %}
+                                </div>
+                                <div class="card-footer">
+                                    <div class="btn-group w-100">
+                                        <button class="btn btn-outline-primary btn-sm" onclick="editListing({{ listing.id }})">
+                                            <i class="fas fa-edit"></i> Edit
+                                        </button>
+                                        {% if listing.status == 'available' %}
+                                            <button class="btn btn-outline-warning btn-sm" onclick="updateStatus({{ listing.id }}, 'sold')">
+                                                <i class="fas fa-check"></i> Mark Sold
+                                            </button>
+                                        {% endif %}
+                                        <button class="btn btn-outline-danger btn-sm" onclick="deleteListing({{ listing.id }})">
+                                            <i class="fas fa-trash"></i> Delete
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="col-12">
+                        <div class="text-center py-5">
+                            <i class="fas fa-seedling fa-3x text-muted mb-3"></i>
+                            <h4>No crop listings yet</h4>
+                            <p class="text-muted">Create your first crop listing to start selling your produce.</p>
+                            <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addListingModal">
+                                <i class="fas fa-plus me-2"></i>Add Your First Listing
+                            </button>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add Listing Modal -->
+<div class="modal fade" id="addListingModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Add New Crop Listing</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="POST" action="{{ url_for('add_crop_listing') }}">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="crop_name" class="form-label">Crop Name</label>
+                        <input type="text" class="form-control" id="crop_name" name="crop_name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="quantity" class="form-label">Quantity (kg)</label>
+                        <input type="number" class="form-control" id="quantity" name="quantity" step="0.01" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="price" class="form-label">Expected Price (₹/kg)</label>
+                        <input type="number" class="form-control" id="price" name="price" step="0.01" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="location" class="form-label">Location</label>
+                        <input type="text" class="form-control" id="location" name="location">
+                    </div>
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea class="form-control" id="description" name="description" rows="3"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-success">Add Listing</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+function editListing(id) {
+    // Implementation for editing listing
+    alert('Edit functionality to be implemented for listing ID: ' + id);
+}
+
+function updateStatus(id, status) {
+    if (confirm('Are you sure you want to mark this listing as ' + status + '?')) {
+        // Implementation for status update
+        window.location.href = '/farmer/update_listing_status/' + id + '/' + status;
+    }
+}
+
+function deleteListing(id) {
+    if (confirm('Are you sure you want to delete this listing?')) {
+        // Implementation for deletion
+        window.location.href = '/farmer/delete_listing/' + id;
+    }
+}
+</script>
+{% endblock %}

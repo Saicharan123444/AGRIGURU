@@ -1,0 +1,259 @@
+{% extends "base.html" %}
+
+{% block title %}Feedback - Smart Farming Assistant{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h1><i class="fas fa-star me-2 text-primary"></i>Feedback & Reviews</h1>
+                    <p class="text-muted mb-0">Rate your experiences and view feedback</p>
+                </div>
+                <a href="/buyer/dashboard" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-plus me-2"></i>Leave Feedback</h5>
+                </div>
+                <div class="card-body">
+                    <form id="feedbackForm">
+                        <div class="mb-3">
+                            <label class="form-label">Select Farmer</label>
+                            <select class="form-select" id="farmerSelect" required>
+                                <option value="">Choose a farmer...</option>
+                                <option value="raj_patel">Raj Patel</option>
+                                <option value="priya_singh">Priya Singh</option>
+                                <option value="meera_joshi">Meera Joshi</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Rating</label>
+                            <div class="rating-stars" id="ratingStars">
+                                <i class="fas fa-star star" data-rating="1"></i>
+                                <i class="fas fa-star star" data-rating="2"></i>
+                                <i class="fas fa-star star" data-rating="3"></i>
+                                <i class="fas fa-star star" data-rating="4"></i>
+                                <i class="fas fa-star star" data-rating="5"></i>
+                            </div>
+                            <input type="hidden" id="selectedRating" value="0">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Your Review</label>
+                            <textarea class="form-control" id="reviewText" rows="4" placeholder="Share your experience..." required></textarea>
+                        </div>
+                        <button type="button" class="btn btn-primary" onclick="submitFeedback()">
+                            <i class="fas fa-paper-plane me-2"></i>Submit Feedback
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-comments me-2"></i>Your Reviews</h5>
+                </div>
+                <div class="card-body">
+                    <div class="review-item mb-3 p-3 border rounded">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <div>
+                                <h6 class="mb-1">Raj Patel</h6>
+                                <div class="rating-display">
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star text-warning"></i>
+                                </div>
+                            </div>
+                            <small class="text-muted">2 days ago</small>
+                        </div>
+                        <p class="mb-0">Excellent quality tomatoes! Fresh and delivered on time. Highly recommended farmer.</p>
+                    </div>
+
+                    <div class="review-item mb-3 p-3 border rounded">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <div>
+                                <h6 class="mb-1">Priya Singh</h6>
+                                <div class="rating-display">
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="far fa-star text-muted"></i>
+                                </div>
+                            </div>
+                            <small class="text-muted">1 week ago</small>
+                        </div>
+                        <p class="mb-0">Good quality wheat, packaging could be better. Overall satisfied with the purchase.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h6 class="mb-0"><i class="fas fa-chart-bar me-2"></i>Feedback Summary</h6>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between">
+                            <span>Total Reviews</span>
+                            <span class="badge bg-primary">12</span>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between">
+                            <span>Average Rating</span>
+                            <span class="text-warning">
+                                <i class="fas fa-star"></i> 4.2
+                            </span>
+                        </div>
+                    </div>
+                    <hr>
+                    <h6>Rating Breakdown</h6>
+                    <div class="rating-breakdown">
+                        <div class="d-flex align-items-center mb-2">
+                            <span class="me-2">5★</span>
+                            <div class="progress flex-grow-1 me-2">
+                                <div class="progress-bar bg-success" style="width: 70%"></div>
+                            </div>
+                            <span>7</span>
+                        </div>
+                        <div class="d-flex align-items-center mb-2">
+                            <span class="me-2">4★</span>
+                            <div class="progress flex-grow-1 me-2">
+                                <div class="progress-bar bg-info" style="width: 20%"></div>
+                            </div>
+                            <span>3</span>
+                        </div>
+                        <div class="d-flex align-items-center mb-2">
+                            <span class="me-2">3★</span>
+                            <div class="progress flex-grow-1 me-2">
+                                <div class="progress-bar bg-warning" style="width: 10%"></div>
+                            </div>
+                            <span>2</span>
+                        </div>
+                        <div class="d-flex align-items-center mb-2">
+                            <span class="me-2">2★</span>
+                            <div class="progress flex-grow-1 me-2">
+                                <div class="progress-bar bg-orange" style="width: 0%"></div>
+                            </div>
+                            <span>0</span>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <span class="me-2">1★</span>
+                            <div class="progress flex-grow-1 me-2">
+                                <div class="progress-bar bg-danger" style="width: 0%"></div>
+                            </div>
+                            <span>0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_head %}
+<style>
+.rating-stars {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.star {
+    color: #ddd;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.star:hover,
+.star.active {
+    color: #ffc107;
+}
+
+.rating-display {
+    font-size: 0.9rem;
+}
+
+.progress {
+    height: 8px;
+}
+</style>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let selectedRating = 0;
+
+// Rating stars functionality
+document.querySelectorAll('.star').forEach(star => {
+    star.addEventListener('click', function() {
+        selectedRating = parseInt(this.dataset.rating);
+        document.getElementById('selectedRating').value = selectedRating;
+        
+        // Update star display
+        document.querySelectorAll('.star').forEach((s, index) => {
+            if (index < selectedRating) {
+                s.classList.add('active');
+            } else {
+                s.classList.remove('active');
+            }
+        });
+    });
+    
+    star.addEventListener('mouseover', function() {
+        const rating = parseInt(this.dataset.rating);
+        document.querySelectorAll('.star').forEach((s, index) => {
+            if (index < rating) {
+                s.style.color = '#ffc107';
+            } else {
+                s.style.color = '#ddd';
+            }
+        });
+    });
+});
+
+document.getElementById('ratingStars').addEventListener('mouseleave', function() {
+    document.querySelectorAll('.star').forEach((s, index) => {
+        if (index < selectedRating) {
+            s.style.color = '#ffc107';
+        } else {
+            s.style.color = '#ddd';
+        }
+    });
+});
+
+function submitFeedback() {
+    const farmer = document.getElementById('farmerSelect').value;
+    const rating = document.getElementById('selectedRating').value;
+    const review = document.getElementById('reviewText').value;
+    
+    if (!farmer || rating === '0' || !review.trim()) {
+        alert('Please fill in all fields and select a rating.');
+        return;
+    }
+    
+    alert('Feedback submitted successfully!');
+    
+    // Reset form
+    document.getElementById('feedbackForm').reset();
+    selectedRating = 0;
+    document.querySelectorAll('.star').forEach(s => {
+        s.classList.remove('active');
+        s.style.color = '#ddd';
+    });
+}
+</script>
+{% endblock %}

@@ -1,0 +1,301 @@
+{% extends "base.html" %}
+
+{% block title %}Smart Farming Assistant - AI-Powered Agriculture{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="hero-content fade-in-up">
+            <h1><i class="fas fa-seedling me-3"></i>Smart Farming Assistant</h1>
+            <p class="lead">Empowering farmers with AI-powered agriculture solutions for sustainable and profitable farming</p>
+            <div class="hero-buttons">
+                <a href="{{ url_for('login') }}" class="btn btn-primary btn-lg me-3 pulse">
+                    <i class="fas fa-sign-in-alt me-2"></i>Get Started
+                </a>
+                <a href="{{ url_for('register') }}" class="btn btn-outline-light btn-lg">
+                    <i class="fas fa-user-plus me-2"></i>Join Us
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-4 text-dark">Our Services</h2>
+            <p class="lead text-muted">Choose your role and start your agricultural journey</p>
+        </div>
+        
+        <div class="row g-4">
+            <!-- Farmer -->
+            <div class="col-lg-3 col-md-6">
+                <div class="feature-card h-100">
+                    <div class="feature-icon">
+                        <i class="fas fa-tractor"></i>
+                    </div>
+                    <h4>Farmer</h4>
+                    <p>Get AI-powered crop recommendations, market insights, and connect with buyers directly.</p>
+                    <ul class="list-unstyled text-start">
+                        <li><i class="fas fa-check text-success me-2"></i>NASA Weather Data</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Gemini AI Recommendations</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Market Price Tracking</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Direct Buyer Connection</li>
+                    </ul>
+                    <a href="{{ url_for('login') }}?type=farmer" class="btn btn-primary">
+                        <i class="fas fa-arrow-right me-2"></i>Start Farming
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Buyer -->
+            <div class="col-lg-3 col-md-6">
+                <div class="feature-card h-100">
+                    <div class="feature-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <h4>Buyer</h4>
+                    <p>Browse quality crops, negotiate prices, and build direct relationships with farmers.</p>
+                    <ul class="list-unstyled text-start">
+                        <li><i class="fas fa-check text-success me-2"></i>Quality Crop Listings</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Price Negotiation</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Farmer Verification</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Bulk Purchase Options</li>
+                    </ul>
+                    <a href="{{ url_for('login') }}?type=buyer" class="btn btn-info">
+                        <i class="fas fa-arrow-right me-2"></i>Start Buying
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Agent -->
+            <div class="col-lg-3 col-md-6">
+                <div class="feature-card h-100">
+                    <div class="feature-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h4>Agent</h4>
+                    <p>Facilitate transactions, manage farmer networks, and provide market expertise.</p>
+                    <ul class="list-unstyled text-start">
+                        <li><i class="fas fa-check text-success me-2"></i>Farmer Network Management</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Transaction Facilitation</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Market Analysis</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Commission Tracking</li>
+                    </ul>
+                    <a href="{{ url_for('login') }}?type=agent" class="btn btn-warning">
+                        <i class="fas fa-arrow-right me-2"></i>Become Agent
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Weekend Farmer -->
+            <div class="col-lg-3 col-md-6">
+                <div class="feature-card h-100">
+                    <div class="feature-icon">
+                        <i class="fas fa-calendar-weekend"></i>
+                    </div>
+                    <h4>Weekend Farmer</h4>
+                    <p>Experience farming on weekends, learn agricultural practices, and enjoy fresh produce.</p>
+                    <ul class="list-unstyled text-start">
+                        <li><i class="fas fa-check text-success me-2"></i>Farm Experience Programs</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Agricultural Learning</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Fresh Produce Access</li>
+                        <li><i class="fas fa-check text-success me-2"></li>Community Building</li>
+                    </ul>
+                    <a href="{{ url_for('login') }}?type=weekend_farmer" class="btn btn-success">
+                        <i class="fas fa-arrow-right me-2"></i>Join Weekend Farming
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Technology Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-4">Powered by Advanced Technology</h2>
+            <p class="lead text-muted">Cutting-edge AI and data sources for intelligent farming decisions</p>
+        </div>
+        
+        <div class="row g-4 align-items-center">
+            <div class="col-lg-4">
+                <div class="text-center">
+                    <div class="feature-icon mx-auto mb-3" style="background: linear-gradient(45deg, #ff6b6b, #ffa726);">
+                        <i class="fas fa-satellite"></i>
+                    </div>
+                    <h4>NASA Weather Data</h4>
+                    <p>Real-time weather and soil data from NASA's agricultural monitoring systems for precise farming insights.</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="text-center">
+                    <div class="feature-icon mx-auto mb-3" style="background: linear-gradient(45deg, #667eea, #764ba2);">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h4>Gemini AI</h4>
+                    <p>Google's advanced AI model provides intelligent crop recommendations based on your specific conditions.</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="text-center">
+                    <div class="feature-icon mx-auto mb-3" style="background: linear-gradient(45deg, #f093fb, #f5576c);">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h4>Market Intelligence</h4>
+                    <p>Real-time market prices, trends, and analytics to help you make profitable farming decisions.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Workflow Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-4">How It Works</h2>
+            <p class="lead text-muted">Simple steps to transform your agricultural experience</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6 text-center">
+                <div class="workflow-step-card">
+                    <div class="step-number">1</div>
+                    <div class="feature-icon mx-auto mb-3" style="background: linear-gradient(45deg, #4CAF50, #8BC34A);">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <h5>Sign Up</h5>
+                    <p>Choose your role and create your account to get started with smart farming.</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 text-center">
+                <div class="workflow-step-card">
+                    <div class="step-number">2</div>
+                    <div class="feature-icon mx-auto mb-3" style="background: linear-gradient(45deg, #2196F3, #21CBF3);">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h5>Set Location</h5>
+                    <p>Provide your location to get personalized weather data and local market information.</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 text-center">
+                <div class="workflow-step-card">
+                    <div class="step-number">3</div>
+                    <div class="feature-icon mx-auto mb-3" style="background: linear-gradient(45deg, #FF9800, #FF5722);">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <h5>Get Recommendations</h5>
+                    <p>Receive AI-powered crop recommendations based on soil, weather, and market conditions.</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 text-center">
+                <div class="workflow-step-card">
+                    <div class="step-number">4</div>
+                    <div class="feature-icon mx-auto mb-3" style="background: linear-gradient(45deg, #9C27B0, #E91E63);">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h5>Connect & Trade</h5>
+                    <p>Connect with buyers, agents, or farmers to trade crops and build lasting relationships.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-5 bg-primary text-white">
+    <div class="container text-center">
+        <h2 class="display-4 mb-4">Ready to Transform Your Farming?</h2>
+        <p class="lead mb-4">Join thousands of farmers, buyers, and agents who are already benefiting from smart agriculture</p>
+        <div class="row g-3 justify-content-center">
+            <div class="col-auto">
+                <a href="{{ url_for('register') }}" class="btn btn-light btn-lg">
+                    <i class="fas fa-rocket me-2"></i>Get Started Today
+                </a>
+            </div>
+            <div class="col-auto">
+                <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg">
+                    <i class="fas fa-sign-in-alt me-2"></i>Already Have Account?
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Add animation to feature cards
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+    
+    const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('fade-in-up');
+            }
+        });
+    }, observerOptions);
+    
+    // Observe all feature cards
+    document.querySelectorAll('.feature-card').forEach(card => {
+        observer.observe(card);
+    });
+});
+</script>
+
+<style>
+.workflow-step-card {
+    position: relative;
+    padding: 2rem;
+    height: 100%;
+}
+
+.step-number {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(45deg, #4CAF50, #8BC34A);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.2rem;
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+}
+
+.hero-buttons .btn {
+    margin: 0.5rem;
+}
+
+@media (max-width: 768px) {
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+    
+    .hero-buttons .btn {
+        display: block;
+        margin: 0.5rem auto;
+        width: 80%;
+        max-width: 250px;
+    }
+}
+</style>
+{% endblock %}

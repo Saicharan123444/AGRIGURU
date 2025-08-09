@@ -1,0 +1,507 @@
+{% extends "base.html" %}
+
+{% block title %}Posts - Smart Farming Assistant{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h1><i class="fas fa-comments me-2 text-primary"></i>Farmer Community Posts</h1>
+                    <p class="text-muted mb-0">Stay connected with fellow farmers</p>
+                </div>
+                <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#createPostModal">
+                    <i class="fas fa-plus me-2"></i>Create Post
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Post Modal -->
+    <div class="modal fade" id="createPostModal" tabindex="-1" aria-labelledby="createPostModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="createPostModalLabel">Create New Post</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="createPostForm">
+                        <div class="mb-3">
+                            <label for="postContent" class="form-label">What's on your mind?</label>
+                            <textarea class="form-control" id="postContent" rows="4" placeholder="Share your farming experience, tips, or ask questions..."></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="postCategory" class="form-label">Category</label>
+                            <select class="form-select" id="postCategory">
+                                <option value="general">General</option>
+                                <option value="tips">Farming Tips</option>
+                                <option value="technology">Technology</option>
+                                <option value="market">Market Updates</option>
+                                <option value="question">Question</option>
+                                <option value="success">Success Story</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="postMedia" class="form-label">Add Media (Optional)</label>
+                            <input class="form-control" type="file" id="postMedia" accept="image/*,video/*">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="createPost()">Share Post</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Comments Modal -->
+    <div class="modal fade" id="commentsModal" tabindex="-1" aria-labelledby="commentsModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="commentsModalLabel">Comments</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="commentsList" class="mb-3">
+                        <!-- Comments will be loaded here -->
+                    </div>
+                    <hr>
+                    <div class="d-flex">
+                        <img src="https://via.placeholder.com/40" class="rounded-circle me-3" alt="Your Avatar">
+                        <div class="flex-grow-1">
+                            <textarea class="form-control" id="newComment" rows="2" placeholder="Write a comment..."></textarea>
+                            <button class="btn btn-primary btn-sm mt-2" onclick="addComment()">Post Comment</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search and Filter Bar -->
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <div class="d-flex gap-3 mb-3">
+                <input type="text" class="form-control" id="searchPosts" placeholder="Search posts..." onkeyup="searchPosts()">
+                <select class="form-select" id="categoryFilter" onchange="filterPosts()">
+                    <option value="all">All Categories</option>
+                    <option value="general">General</option>
+                    <option value="tips">Farming Tips</option>
+                    <option value="technology">Technology</option>
+                    <option value="market">Market Updates</option>
+                    <option value="question">Question</option>
+                    <option value="success">Success Story</option>
+                </select>
+                <select class="form-select" id="sortBy" onchange="sortPosts()">
+                    <option value="recent">Most Recent</option>
+                    <option value="popular">Most Popular</option>
+                    <option value="commented">Most Commented</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <div id="postFeed">
+                <!-- Post 1 -->
+                <div class="card post-item mb-4" data-category="technology">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="https://via.placeholder.com/50" class="rounded-circle me-3" alt="User Avatar">
+                            <div>
+                                <h6 class="mb-0">Ravi Verma</h6>
+                                <small class="text-muted">1 day ago • Technology</small>
+                            </div>
+                        </div>
+                        <h5 class="card-title">Exciting New Technologies in Farming</h5>
+                        <p class="card-text">Farming technologies are advancing at a rapid pace. Have you tried the new AI crop monitoring systems? These tools can help optimize crop yields and reduce resource waste significantly.</p>
+                        <div class="post-media mb-3">
+                            <img src="https://via.placeholder.com/600x300" class="img-fluid rounded" alt="Farm Technology">
+                        </div>
+                        <div class="post-actions">
+                            <button class="btn btn-outline-primary btn-sm me-2" onclick="likePost('post1')">
+                                <i class="fas fa-heart me-1"></i>Like <span class="badge bg-primary">12</span>
+                            </button>
+                            <button class="btn btn-outline-secondary btn-sm me-2" onclick="showComments('post1')">
+                                <i class="fas fa-comment me-1"></i>Comment <span class="badge bg-secondary">5</span>
+                            </button>
+                            <button class="btn btn-outline-info btn-sm" onclick="sharePost('post1')">
+                                <i class="fas fa-share me-1"></i>Share
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Post 2 -->
+                <div class="card post-item mb-4" data-category="tips">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="https://via.placeholder.com/50" class="rounded-circle me-3" alt="User Avatar">
+                            <div>
+                                <h6 class="mb-0">Priya Sharma</h6>
+                                <small class="text-muted">2 days ago • Farming Tips</small>
+                            </div>
+                        </div>
+                        <h5 class="card-title">Organic Pest Control Methods</h5>
+                        <p class="card-text">Here are some effective organic methods I've been using to control pests in my tomato fields. Neem oil spray and companion planting have shown great results!</p>
+                        <div class="post-actions">
+                            <button class="btn btn-outline-primary btn-sm me-2" onclick="likePost('post2')">
+                                <i class="fas fa-heart me-1"></i>Like <span class="badge bg-primary">18</span>
+                            </button>
+                            <button class="btn btn-outline-secondary btn-sm me-2" onclick="showComments('post2')">
+                                <i class="fas fa-comment me-1"></i>Comment <span class="badge bg-secondary">8</span>
+                            </button>
+                            <button class="btn btn-outline-info btn-sm" onclick="sharePost('post2')">
+                                <i class="fas fa-share me-1"></i>Share
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Post 3 -->
+                <div class="card post-item mb-4" data-category="question">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="https://via.placeholder.com/50" class="rounded-circle me-3" alt="User Avatar">
+                            <div>
+                                <h6 class="mb-0">Amit Kumar</h6>
+                                <small class="text-muted">3 days ago • Question</small>
+                            </div>
+                        </div>
+                        <h5 class="card-title">Best time for wheat sowing?</h5>
+                        <p class="card-text">I'm planning to sow wheat in my 5-acre field. What's the optimal time for sowing in North India? Also, any recommendations for high-yield varieties?</p>
+                        <div class="post-actions">
+                            <button class="btn btn-outline-primary btn-sm me-2" onclick="likePost('post3')">
+                                <i class="fas fa-heart me-1"></i>Like <span class="badge bg-primary">6</span>
+                            </button>
+                            <button class="btn btn-outline-secondary btn-sm me-2" onclick="showComments('post3')">
+                                <i class="fas fa-comment me-1"></i>Comment <span class="badge bg-secondary">12</span>
+                            </button>
+                            <button class="btn btn-outline-info btn-sm" onclick="sharePost('post3')">
+                                <i class="fas fa-share me-1"></i>Share
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <!-- Quick Stats -->
+            <div class="card mb-3">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-chart-line me-2"></i>Community Stats</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col-4">
+                            <h4 class="text-primary">245</h4>
+                            <small>Total Posts</small>
+                        </div>
+                        <div class="col-4">
+                            <h4 class="text-success">1.2k</h4>
+                            <small>Active Users</small>
+                        </div>
+                        <div class="col-4">
+                            <h4 class="text-info">89</h4>
+                            <small>Today's Posts</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Top Contributors -->
+            <div class="card mb-3">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-star me-2"></i>Top Contributors</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex align-items-center mb-3">
+                        <img src="https://via.placeholder.com/40" class="rounded-circle me-3" alt="Avatar">
+                        <div>
+                            <h6 class="mb-0">Rajesh Kumar</h6>
+                            <small class="text-muted">1,200 Followers • 45 Posts</small>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center mb-3">
+                        <img src="https://via.placeholder.com/40" class="rounded-circle me-3" alt="Avatar">
+                        <div>
+                            <h6 class="mb-0">Anita Yadav</h6>
+                            <small class="text-muted">1,150 Followers • 38 Posts</small>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <img src="https://via.placeholder.com/40" class="rounded-circle me-3" alt="Avatar">
+                        <div>
+                            <h6 class="mb-0">Meera Joshi</h6>
+                            <small class="text-muted">1,100 Followers • 32 Posts</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trending Topics -->
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-fire me-2"></i>Trending Topics</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-2">
+                        <span class="badge bg-primary me-2">#OrganicFarming</span>
+                        <small class="text-muted">25 posts</small>
+                    </div>
+                    <div class="mb-2">
+                        <span class="badge bg-success me-2">#AI Technology</span>
+                        <small class="text-muted">18 posts</small>
+                    </div>
+                    <div class="mb-2">
+                        <span class="badge bg-info me-2">#SustainableFarming</span>
+                        <small class="text-muted">15 posts</small>
+                    </div>
+                    <div class="mb-2">
+                        <span class="badge bg-warning me-2">#CropRotation</span>
+                        <small class="text-muted">12 posts</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let currentPostId = null;
+
+function createPost() {
+    const content = document.getElementById('postContent').value;
+    const category = document.getElementById('postCategory').value;
+    const media = document.getElementById('postMedia').files[0];
+    
+    if (!content.trim()) {
+        alert('Please enter post content');
+        return;
+    }
+    
+    // Send data to backend API
+    fetch('/api/posts', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            content: content,
+            media_type: media ? 'photo' : 'none',
+            media_path: null // Handle media upload separately if needed
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.status === 'success') {
+            // Close modal and reset form
+            const modal = bootstrap.Modal.getInstance(document.getElementById('createPostModal'));
+            modal.hide();
+            document.getElementById('createPostForm').reset();
+            
+            alert('Post created successfully!');
+            // Refresh the page to show the new post
+            location.reload();
+        } else {
+            alert('Error creating post: ' + data.message);
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('Error creating post');
+    });
+}
+
+function likePost(postId) {
+    // Send like request to API
+    fetch(`/api/posts/${postId}/like`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.status === 'success') {
+            // Toggle like status
+            const likeBtn = event.target.closest('button');
+            const badge = likeBtn.querySelector('.badge');
+            let count = parseInt(badge.textContent);
+            
+            likeBtn.classList.remove('btn-outline-primary');
+            likeBtn.classList.add('btn-primary');
+            badge.textContent = count + 1;
+            console.log('Liked post:', postId);
+        } else if (data.status === 'info') {
+            alert('You have already liked this post');
+        } else {
+            alert('Error liking post: ' + data.message);
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('Error liking post');
+    });
+}
+
+function showComments(postId) {
+    currentPostId = postId;
+    
+    // Fetch comments from API
+    fetch(`/api/posts/${postId}/comments`)
+    .then(response => response.json())
+    .then(comments => {
+        // Populate comments
+        const commentsList = document.getElementById('commentsList');
+        commentsList.innerHTML = comments.map(comment => `
+            <div class="d-flex mb-3">
+                <img src="https://via.placeholder.com/40" class="rounded-circle me-3" alt="Avatar" style="width: 40px; height: 40px;">
+                <div class="flex-grow-1">
+                    <div class="bg-light p-3 rounded">
+                        <h6 class="mb-1">${comment.user_name}</h6>
+                        <p class="mb-1">${comment.comment}</p>
+                        <small class="text-muted">${new Date(comment.created_at).toLocaleString()}</small>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+        
+        // Show comments modal
+        const modal = new bootstrap.Modal(document.getElementById('commentsModal'));
+        modal.show();
+    })
+    .catch(error => {
+        console.error('Error loading comments:', error);
+        alert('Error loading comments');
+    });
+}
+
+function addComment() {
+    const commentText = document.getElementById('newComment').value;
+    
+    if (!commentText.trim()) {
+        alert('Please enter a comment');
+        return;
+    }
+    
+    // Send comment to API
+    fetch(`/api/posts/${currentPostId}/comments`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            comment: commentText
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.status === 'success') {
+            // Clear the comment input
+            document.getElementById('newComment').value = '';
+            
+            alert('Comment added successfully!');
+            // Refresh comments
+            showComments(currentPostId);
+        } else {
+            alert('Error adding comment: ' + data.message);
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('Error adding comment');
+    });
+}
+
+function sharePost(postId) {
+    // Simple share functionality
+    if (navigator.share) {
+        navigator.share({
+            title: 'Farmer Community Post',
+            text: 'Check out this interesting post from our farming community!',
+            url: window.location.href + '#post-' + postId
+        });
+    } else {
+        // Fallback for browsers that don't support Web Share API
+        const url = window.location.href + '#post-' + postId;
+        navigator.clipboard.writeText(url).then(() => {
+            alert('Post link copied to clipboard!');
+        }).catch(() => {
+            alert('Unable to share post');
+        });
+    }
+    console.log('Sharing post:', postId);
+}
+
+function searchPosts() {
+    const searchTerm = document.getElementById('searchPosts').value.toLowerCase();
+    const posts = document.querySelectorAll('.post-item');
+    
+    posts.forEach(post => {
+        const title = post.querySelector('.card-title').textContent.toLowerCase();
+        const content = post.querySelector('.card-text').textContent.toLowerCase();
+        
+        if (title.includes(searchTerm) || content.includes(searchTerm)) {
+            post.style.display = 'block';
+        } else {
+            post.style.display = 'none';
+        }
+    });
+}
+
+function filterPosts() {
+    const category = document.getElementById('categoryFilter').value;
+    const posts = document.querySelectorAll('.post-item');
+    
+    posts.forEach(post => {
+        if (category === 'all' || post.getAttribute('data-category') === category) {
+            post.style.display = 'block';
+        } else {
+            post.style.display = 'none';
+        }
+    });
+}
+
+function sortPosts() {
+    const sortBy = document.getElementById('sortBy').value;
+    const postFeed = document.getElementById('postFeed');
+    const posts = Array.from(postFeed.querySelectorAll('.post-item'));
+    
+    posts.sort((a, b) => {
+        if (sortBy === 'popular') {
+            const likesA = parseInt(a.querySelector('.btn-outline-primary .badge, .btn-primary .badge').textContent);
+            const likesB = parseInt(b.querySelector('.btn-outline-primary .badge, .btn-primary .badge').textContent);
+            return likesB - likesA;
+        } else if (sortBy === 'commented') {
+            const commentsA = parseInt(a.querySelector('.btn-outline-secondary .badge').textContent);
+            const commentsB = parseInt(b.querySelector('.btn-outline-secondary .badge').textContent);
+            return commentsB - commentsA;
+        }
+        // Default: recent (maintain current order)
+        return 0;
+    });
+    
+    // Re-append sorted posts
+    posts.forEach(post => postFeed.appendChild(post));
+}
+
+// Initialize tooltips if Bootstrap is available
+document.addEventListener('DOMContentLoaded', function() {
+    if (typeof bootstrap !== 'undefined') {
+        const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        const tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+    }
+});
+</script>
+{% endblock %}

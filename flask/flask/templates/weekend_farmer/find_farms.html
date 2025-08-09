@@ -1,0 +1,283 @@
+{% extends "base.html" %}
+
+{% block title %}Find Farms - Smart Farming{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2><i class="fas fa-search text-primary me-2"></i>Find Weekend Farms</h2>
+                <div class="btn-group">
+                    <button class="btn btn-outline-primary" id="mapView">
+                        <i class="fas fa-map me-2"></i>Map View
+                    </button>
+                    <button class="btn btn-outline-primary active" id="listView">
+                        <i class="fas fa-list me-2"></i>List View
+                    </button>
+                </div>
+            </div>
+
+            <!-- Search and Filter Bar -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label class="form-label">Location</label>
+                            <input type="text" class="form-control" placeholder="Search by location..." id="locationSearch">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Date</label>
+                            <input type="date" class="form-control" id="dateFilter">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Farm Type</label>
+                            <select class="form-select" id="farmTypeFilter">
+                                <option value="">All Types</option>
+                                <option value="organic">Organic</option>
+                                <option value="traditional">Traditional</option>
+                                <option value="modern">Modern</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Max Distance</label>
+                            <select class="form-select" id="distanceFilter">
+                                <option value="">Any Distance</option>
+                                <option value="10">Within 10km</option>
+                                <option value="25">Within 25km</option>
+                                <option value="50">Within 50km</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2 d-flex align-items-end">
+                            <button class="btn btn-primary w-100" onclick="applyFilters()">
+                                <i class="fas fa-search me-2"></i>Search
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Farm Listings -->
+            <div class="row" id="farmListings">
+                {% if farms %}
+                    {% for farm in farms %}
+                        <div class="col-md-6 col-lg-4 mb-4 farm-card">
+                            <div class="card h-100 shadow-sm">
+                                <div class="card-header d-flex justify-content-between align-items-center">
+                                    <h5 class="card-title mb-0">{{ farm.farmer_name }}</h5>
+                                    <div>
+                                        {% if farm.is_open %}
+                                            <span class="badge bg-success">Available</span>
+                                        {% else %}
+                                            <span class="badge bg-secondary">Closed</span>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <p class="mb-1"><i class="fas fa-map-marker-alt text-primary me-2"></i>{{ farm.location }}</p>
+                                        <p class="mb-1"><i class="fas fa-phone text-success me-2"></i>{{ farm.farmer_phone }}</p>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <h6 class="text-muted mb-2">Farm Details</h6>
+                                        <p class="mb-1"><strong>Total Area:</strong> {{ farm.total_acres }} acres</p>
+                                        <p class="mb-1"><strong>Available:</strong> {{ farm.available_acres }} acres</p>
+                                        <p class="mb-1"><strong>Capacity:</strong> {{ farm.max_people_per_acre * farm.available_acres }} people</p>
+                                    </div>
+
+                                    {% if farm.description %}
+                                        <div class="mb-3">
+                                            <h6 class="text-muted mb-2">Description</h6>
+                                            <p class="text-muted small">{{ farm.description }}</p>
+                                        </div>
+                                    {% endif %}
+
+                                    <!-- Rating and Reviews -->
+                                    <div class="mb-3">
+                                        <div class="d-flex align-items-center">
+                                            <div class="text-warning me-2">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="far fa-star"></i>
+                                            </div>
+                                            <span class="small text-muted">(4.2/5 - 23 reviews)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="d-grid gap-2">
+                                        {% if farm.is_open %}
+                                            <button class="btn btn-success" onclick="bookFarm({{ farm.id }})">
+                                                <i class="fas fa-calendar-plus me-2"></i>Book Now
+                                            </button>
+                                            <div class="btn-group">
+                                                <button class="btn btn-outline-primary btn-sm" onclick="viewDetails({{ farm.id }})">
+                                                    <i class="fas fa-info-circle me-1"></i>Details
+                                                </button>
+                                                <button class="btn btn-outline-danger btn-sm" onclick="addToFavorites({{ farm.id }})">
+                                                    <i class="fas fa-heart me-1"></i>Favorite
+                                                </button>
+                                            </div>
+                                        {% else %}
+                                            <button class="btn btn-secondary" disabled>
+                                                <i class="fas fa-times me-2"></i>Currently Closed
+                                            </button>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="col-12">
+                        <div class="text-center py-5">
+                            <i class="fas fa-search fa-3x text-muted mb-3"></i>
+                            <h4>No farms found</h4>
+                            <p class="text-muted">Try adjusting your search criteria to find available farms.</p>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Pagination -->
+            <nav aria-label="Farm listings pagination" class="mt-4">
+                <ul class="pagination justify-content-center">
+                    <li class="page-item disabled">
+                        <a class="page-link" href="#" tabindex="-1">Previous</a>
+                    </li>
+                    <li class="page-item active">
+                        <a class="page-link" href="#">1</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="#">2</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="#">3</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="#">Next</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+<!-- Booking Modal -->
+<div class="modal fade" id="bookingModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Book Farm Visit</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="bookingForm">
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Preferred Date</label>
+                                <input type="date" class="form-control" name="booking_date" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Number of People</label>
+                                <input type="number" class="form-control" name="people_count" min="1" max="10" value="1" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="groupBooking">
+                            <label class="form-check-label" for="groupBooking">
+                                This is a group booking
+                            </label>
+                        </div>
+                    </div>
+                    <div id="groupDetails" style="display: none;">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Group Leader Name</label>
+                                    <input type="text" class="form-control" name="group_leader_name">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Group Leader Phone</label>
+                                    <input type="tel" class="form-control" name="group_leader_phone">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Special Requests (Optional)</label>
+                        <textarea class="form-control" name="special_requests" rows="3" placeholder="Any special requirements or questions..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-success">Confirm Booking</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+function bookFarm(farmId) {
+    const modal = new bootstrap.Modal(document.getElementById('bookingModal'));
+    modal.show();
+    
+    // Store farm ID for booking
+    document.getElementById('bookingForm').dataset.farmId = farmId;
+}
+
+function viewDetails(farmId) {
+    alert('View details for farm ID: ' + farmId);
+}
+
+function addToFavorites(farmId) {
+    alert('Added farm to favorites: ' + farmId);
+}
+
+function applyFilters() {
+    // Implementation for filtering farms
+    alert('Filters applied!');
+}
+
+// Toggle group booking details
+document.getElementById('groupBooking').addEventListener('change', function() {
+    const groupDetails = document.getElementById('groupDetails');
+    if (this.checked) {
+        groupDetails.style.display = 'block';
+    } else {
+        groupDetails.style.display = 'none';
+    }
+});
+
+// Handle booking form submission
+document.getElementById('bookingForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const farmId = this.dataset.farmId;
+    alert('Booking submitted for farm ID: ' + farmId);
+    bootstrap.Modal.getInstance(document.getElementById('bookingModal')).hide();
+});
+
+// View toggle functionality
+document.getElementById('mapView').addEventListener('click', function() {
+    alert('Map view not implemented yet');
+});
+
+document.getElementById('listView').addEventListener('click', function() {
+    // Already in list view
+    this.classList.add('active');
+    document.getElementById('mapView').classList.remove('active');
+});
+</script>
+
+{% endblock %}

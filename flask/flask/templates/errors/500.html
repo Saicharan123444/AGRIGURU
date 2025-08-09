@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Server Error - Smart Farming{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8 text-center">
+            <div class="error-template">
+                <h1 class="display-1 text-danger">500</h1>
+                <h2 class="mb-4">Internal Server Error</h2>
+                <div class="error-details mb-4">
+                    <p class="text-muted">
+                        Oops! Something went wrong on our end. Our team has been notified and 
+                        is working to fix the issue. Please try again later.
+                    </p>
+                </div>
+                <div class="error-actions">
+                    <a href="{{ url_for('index') }}" class="btn btn-primary btn-lg me-3">
+                        <i class="fas fa-home me-2"></i>Go Home
+                    </a>
+                    <a href="javascript:location.reload()" class="btn btn-outline-secondary btn-lg">
+                        <i class="fas fa-redo me-2"></i>Try Again
+                    </a>
+                </div>
+                
+                <!-- Help section -->
+                <div class="mt-5">
+                    <h5>Need Help?</h5>
+                    <p class="text-muted mb-3">If the problem persists, please contact our support team.</p>
+                    <div class="row justify-content-center">
+                        <div class="col-md-4">
+                            <div class="card border-0 bg-light">
+                                <div class="card-body">
+                                    <i class="fas fa-envelope fa-2x text-primary mb-2"></i>
+                                    <h6>Email Support</h6>
+                                    <small class="text-muted">support@smartfarming.com</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card border-0 bg-light">
+                                <div class="card-body">
+                                    <i class="fas fa-phone fa-2x text-success mb-2"></i>
+                                    <h6>Phone Support</h6>
+                                    <small class="text-muted">+1-800-FARMING</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.error-template {
+    padding: 40px 15px;
+    text-align: center;
+}
+
+.error-template h1 {
+    font-size: 200px;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+.error-template h2 {
+    color: #333;
+}
+
+.error-details {
+    font-size: 16px;
+}
+
+.error-actions {
+    margin-top: 15px;
+    margin-bottom: 20px;
+}
+
+.card {
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+    .error-template h1 {
+        font-size: 120px;
+    }
+}
+</style>
+{% endblock %}

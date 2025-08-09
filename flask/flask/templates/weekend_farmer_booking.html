@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+
+{% block title %}Book Weekend Farming{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">Available Farms for Weekend Farming</h2>
+    
+    <!-- Search/Filter Section -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <form method="GET" action="/weekend_farmer/book_farm">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label for="location">Location</label>
+                            <input type="text" class="form-control" id="location" name="location" 
+                                   value="{{ request.args.get('location', '') }}" placeholder="Enter location">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label for="max_distance">Maximum Distance (km)</label>
+                            <input type="number" class="form-control" id="max_distance" name="max_distance" 
+                                   value="{{ request.args.get('max_distance', '') }}" placeholder="e.g. 50">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label>&nbsp;</label>
+                            <button type="submit" class="btn btn-primary form-control">Search Farms</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Available Farms -->
+    <div class="row">
+        {% if farms %}
+            {% for farm in farms %}
+            <div class="col-md-6 mb-4">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <h5 class="mb-0">{{ farm.farmer_name }}'s Farm</h5>
+                        <small class="text-muted">{{ farm.location }}</small>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Acreage:</strong> {{ farm.acreage }} acres</p>
+                        <p><strong>Available Slots:</strong> {{ farm.available_slots }}/{{ farm.max_members }}</p>
+                        <p><strong>Distance:</strong> {{ farm.distance if farm.distance else 'Calculating...' }}</p>
+                        <p><strong>Description:</strong></p>
+                        <p class="text-muted">{{ farm.description if farm.description else 'No description provided.' }}</p>
+                        
+                        <!-- Booking Form -->
+                        <form method="POST" action="/weekend_farmer/book_farm">
+                            <input type="hidden" name="farm_id" value="{{ farm.id }}">
+                            <div class="form-group mb-3">
+                                <label for="booking_date_{{ farm.id }}">Select Date</label>
+                                <input type="date" class="form-control" id="booking_date_{{ farm.id }}" 
+                                       name="booking_date" required min="{{ today }}">
+                            </div>
+                            <div class="form-group mb-3">
+                                <label for="message_{{ farm.id }}">Message to Farmer (Optional)</label>
+                                <textarea class="form-control" id="message_{{ farm.id }}" name="message" 
+                                          rows="2" placeholder="Introduce yourself or ask questions..."></textarea>
+                            </div>
+                            {% if farm.available_slots > 0 %}
+                                <button type="submit" class="btn btn-success btn-block">Book This Farm</button>
+                            {% else %}
+                                <button type="button" class="btn btn-secondary btn-block" disabled>Fully Booked</button>
+                            {% endif %}
+                        </form>
+                    </div>
+                    <div class="card-footer">
+                        <small class="text-muted">Contact: {{ farm.farmer_contact }}</small>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <i class="fas fa-search fa-3x text-muted mb-3"></i>
+                        <h4>No farms available</h4>
+                        <p class="text-muted">
+                            {% if request.args.get('location') or request.args.get('max_distance') %}
+                                No farms match your search criteria. Try adjusting your filters.
+                            {% else %}
+                                There are currently no farms open for weekend farming. Check back later!
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- My Bookings Section -->
+    <div class="card mt-5">
+        <div class="card-header">
+            <h4>My Bookings</h4>
+        </div>
+        <div class="card-body">
+            {% if my_bookings %}
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Farm</th>
+                                <th>Farmer</th>
+                                <th>Location</th>
+                                <th>Booking Date</th>
+                                <th>Status</th>
+                                <th>Distance</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for booking in my_bookings %}
+                            <tr>
+                                <td>{{ booking.farmer_name }}'s Farm</td>
+                                <td>{{ booking.farmer_name }}</td>
+                                <td>{{ booking.farm_location }}</td>
+                                <td>{{ booking.booking_date }}</td>
+                                <td>
+                                    <span class="badge badge-{{ 'success' if booking.status == 'confirmed' else 'warning' if booking.status == 'pending' else 'danger' }}">
+                                        {{ booking.status.title() }}
+                                    </span>
+                                </td>
+                                <td>{{ booking.distance if booking.distance else 'N/A' }}</td>
+                                <td>
+                                    {% if booking.status == 'pending' %}
+                                        <form method="POST" action="/weekend_farmer/cancel_booking" class="d-inline">
+                                            <input type="hidden" name="booking_id" value="{{ booking.id }}">
+                                            <button type="submit" class="btn btn-sm btn-outline-danger"
+                                                    onclick="return confirm('Are you sure you want to cancel this booking?')">Cancel</button>
+                                        </form>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="text-muted">You haven't made any bookings yet.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<script>
+// Set minimum date to today
+document.addEventListener('DOMContentLoaded', function() {
+    const today = new Date().toISOString().split('T')[0];
+    const dateInputs = document.querySelectorAll('input[type="date"]');
+    dateInputs.forEach(input => {
+        input.min = today;
+    });
+});
+</script>
+{% endblock %}

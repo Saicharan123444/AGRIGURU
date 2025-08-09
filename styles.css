@@ -1,0 +1,166 @@
+/* --- Smart Farming Assistant - Enhanced UI Stylesheet --- */
+
+/* 1. Root Variables for Theming */
+:root {
+    --primary-color: #2E7D32; /* Deep Forest Green */
+    --secondary-color: #4CAF50; /* Vibrant Green */
+    --accent-color: #FFC107; /* Amber/Gold */
+    --background-color: #F5F7FA; /* Light Gray */
+    --card-bg-color: #FFFFFF;
+    --text-primary-color: #212529;
+    --text-secondary-color: #5A6A7B;
+    --border-color: #E0E0E0;
+    --shadow-light: rgba(0, 0, 0, 0.05);
+    --shadow-medium: rgba(0, 0, 0, 0.1);
+    --border-radius-lg: 16px;
+    --border-radius-md: 12px;
+}
+
+/* 2. General App & Body Styling */
+.stApp {
+    background-color: var(--background-color);
+}
+
+.main .block-container {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
+}
+
+/* 3. Sidebar Styling */
+[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, var(--primary-color), #1E5622);
+    border-right: 1px solid var(--border-color);
+}
+[data-testid="stSidebar"] h1, [data-testid="stSidebar"] h2, [data-testid="stSidebar"] h3, [data-testid="stSidebar"] .stMarkdown {
+    color: white;
+}
+[data-testid="stSidebar"] .stButton > button {
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    transition: all 0.3s ease;
+}
+[data-testid="stSidebar"] .stButton > button:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-color: white;
+}
+
+/* 4. Main Content Styling (Cards, Headers, etc.) */
+h1, h2, h3 {
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+.stTabs [data-baseweb="tab-list"] {
+    gap: 24px;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.stTabs [data-baseweb="tab"] {
+    padding: 12px 16px;
+    font-weight: 600;
+    color: var(--text-secondary-color);
+    border-radius: 8px 8px 0 0;
+}
+
+.stTabs [aria-selected="true"] {
+    background-color: var(--card-bg-color);
+    border-bottom: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    box-shadow: 0 -2px 5px var(--shadow-light);
+}
+
+/* 5. Custom Card Styling for Metrics & Info */
+.metric-card {
+    background-color: var(--card-bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    padding: 1.5rem;
+    box-shadow: 0 4px 12px var(--shadow-light);
+    transition: all 0.3s ease-in-out;
+    text-align: center;
+}
+.metric-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px var(--shadow-medium);
+    border-color: var(--primary-color);
+}
+
+/* 6. Form Elements (Buttons, Inputs) */
+.stButton > button {
+    border-radius: var(--border-radius-md);
+    padding: 12px 24px;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 5px var(--shadow-light);
+}
+.stButton > button[kind="primary"] {
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border: none;
+}
+.stButton > button[kind="primary"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(46, 125, 50, 0.3);
+}
+
+.stTextInput input, .stNumberInput input, .stSelectbox > div[data-baseweb="select"] > div {
+    border-radius: var(--border-radius-md);
+    border: 1px solid var(--border-color);
+    padding: 12px;
+}
+.stTextInput input:focus, .stNumberInput input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(46, 125, 50, 0.2);
+}
+
+/* 7. Expander & Expander-like elements styling */
+.stExpander {
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-light);
+}
+.stExpander header {
+    font-weight: 600;
+    color: var(--text-primary-color);
+}
+
+/* 8. Specific Dashboard Elements */
+/* Farmer/Buyer/Agent Welcome Header */
+.dashboard-welcome-header {
+    background: linear-gradient(135deg, var(--primary-color), #1E5622);
+    padding: 2rem;
+    border-radius: var(--border-radius-lg);
+    color: white;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+.dashboard-welcome-header h3 {
+    color: white;
+    font-size: 2rem;
+    font-weight: 700;
+}
+.dashboard-welcome-header p {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.1rem;
+}
+
+/* Marketplace Card */
+.marketplace-card {
+    background: var(--card-bg-color);
+    border-radius: var(--border-radius-md);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-light);
+    margin-bottom: 1rem;
+}
+
+/* Login/Register Form Styling */
+.login-form {
+    background: var(--card-bg-color);
+    padding: 2rem;
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-medium);
+}

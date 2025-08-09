@@ -1,0 +1,293 @@
+{% extends "base.html" %}
+
+{% block title %}Login - Smart Farming Assistant{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-5">
+                <div class="card shadow-lg border-0">
+                    <div class="card-header text-center py-4">
+                        <h2><i class="fas fa-sign-in-alt me-2"></i>Login</h2>
+                        <p class="mb-0 text-muted">Sign in to your Smart Farming account</p>
+                    </div>
+                    <div class="card-body p-4">
+                        <form method="POST" id="loginForm">
+                            <!-- User Type Selection -->
+                            <div class="mb-4">
+                                <label for="user_type" class="form-label">
+                                    <i class="fas fa-user-tag me-2"></i>I am a
+                                </label>
+                                <select class="form-select" id="user_type" name="user_type" required>
+                                    <option value="">Select your role</option>
+                                    <option value="farmer" data-icon="fas fa-tractor">Farmer</option>
+                                    <option value="buyer" data-icon="fas fa-shopping-cart">Buyer</option>
+                                    <option value="agent" data-icon="fas fa-handshake">Agent</option>
+                                    <option value="weekend_farmer" data-icon="fas fa-calendar-weekend">Weekend Farmer</option>
+                                    <option value="admin" data-icon="fas fa-crown">Admin</option>
+                                </select>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="mb-3">
+                                <label for="email" class="form-label">
+                                    <i class="fas fa-envelope me-2"></i>Email Address
+                                </label>
+                                <input type="email" class="form-control" id="email" name="email" required 
+                                       placeholder="Enter your email address">
+                            </div>
+
+                            <!-- Password -->
+                            <div class="mb-4">
+                                <label for="password" class="form-label">
+                                    <i class="fas fa-lock me-2"></i>Password
+                                </label>
+                                <div class="input-group">
+                                    <input type="password" class="form-control" id="password" name="password" required 
+                                           placeholder="Enter your password">
+                                    <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Remember Me -->
+                            <div class="mb-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="remember_me" name="remember_me">
+                                    <label class="form-check-label" for="remember_me">
+                                        Remember me
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Login Button -->
+                            <div class="d-grid mb-3">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-sign-in-alt me-2"></i>Sign In
+                                </button>
+                            </div>
+
+                            <!-- Forgot Password -->
+                            <div class="text-center mb-3">
+                                <a href="#" class="text-decoration-none">
+                                    <i class="fas fa-key me-1"></i>Forgot your password?
+                                </a>
+                            </div>
+
+                            <!-- Divider -->
+                            <hr class="my-4">
+
+                            <!-- Register Link -->
+                            <div class="text-center">
+                                <p class="mb-0">Don't have an account?</p>
+                                <a href="{{ url_for('register') }}" class="btn btn-outline-primary">
+                                    <i class="fas fa-user-plus me-2"></i>Create Account
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Quick Access Cards -->
+                <div class="row g-2 mt-4">
+                    <div class="col-6">
+                        <div class="card bg-light border-0 text-center p-2">
+                            <div class="card-body p-2">
+                                <i class="fas fa-tractor text-success mb-2" style="font-size: 1.5rem;"></i>
+                                <h6 class="mb-1">Farmer</h6>
+                                <small class="text-muted">AI Crop Recommendations</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="card bg-light border-0 text-center p-2">
+                            <div class="card-body p-2">
+                                <i class="fas fa-shopping-cart text-info mb-2" style="font-size: 1.5rem;"></i>
+                                <h6 class="mb-1">Buyer</h6>
+                                <small class="text-muted">Direct Purchase</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Password toggle functionality
+    const togglePassword = document.getElementById('togglePassword');
+    const passwordField = document.getElementById('password');
+    
+    togglePassword.addEventListener('click', function() {
+        const type = passwordField.getAttribute('type') === 'password' ? 'text' : 'password';
+        passwordField.setAttribute('type', type);
+        
+        const icon = this.querySelector('i');
+        icon.classList.toggle('fa-eye');
+        icon.classList.toggle('fa-eye-slash');
+    });
+
+    // User type selection enhancement
+    const userTypeSelect = document.getElementById('user_type');
+    userTypeSelect.addEventListener('change', function() {
+        const selectedOption = this.options[this.selectedIndex];
+        const icon = selectedOption.getAttribute('data-icon');
+        
+        // Add visual feedback
+        if (icon) {
+            this.style.backgroundImage = `url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>${selectedOption.text}</text></svg>")`;
+        }
+    });
+
+    // Form validation enhancement
+    const loginForm = document.getElementById('loginForm');
+    loginForm.addEventListener('submit', function(e) {
+        const userType = document.getElementById('user_type').value;
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+
+        if (!userType) {
+            e.preventDefault();
+            showAlert('Please select your role', 'warning');
+            return;
+        }
+
+        if (!email || !password) {
+            e.preventDefault();
+            showAlert('Please fill in all required fields', 'warning');
+            return;
+        }
+
+        // Show loading state
+        const submitBtn = this.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<span class="loading-spinner me-2"></span>Signing in...';
+        submitBtn.disabled = true;
+
+        // Re-enable button after 5 seconds in case of slow response
+        setTimeout(() => {
+            if (submitBtn.disabled) {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        }, 5000);
+    });
+
+    // Auto-fill user type from URL parameter
+    const urlParams = new URLSearchParams(window.location.search);
+    const typeParam = urlParams.get('type');
+    if (typeParam) {
+        document.getElementById('user_type').value = typeParam;
+    }
+
+    function showAlert(message, type) {
+        const alertDiv = document.createElement('div');
+        alertDiv.className = `alert alert-${type} alert-dismissible fade show`;
+        alertDiv.innerHTML = `
+            ${message}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        `;
+        
+        const cardBody = document.querySelector('.card-body');
+        cardBody.insertBefore(alertDiv, cardBody.firstChild);
+        
+        // Auto dismiss after 5 seconds
+        setTimeout(() => {
+            if (alertDiv.parentNode) {
+                alertDiv.remove();
+            }
+        }, 5000);
+    }
+
+    // Add floating labels effect
+    const formInputs = document.querySelectorAll('.form-control, .form-select');
+    formInputs.forEach(input => {
+        input.addEventListener('focus', function() {
+            this.parentElement.classList.add('focused');
+        });
+        
+        input.addEventListener('blur', function() {
+            if (!this.value) {
+                this.parentElement.classList.remove('focused');
+            }
+        });
+    });
+});
+</script>
+
+<style>
+.card {
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.95);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary-green);
+    box-shadow: 0 0 0 0.2rem rgba(76, 175, 80, 0.25);
+}
+
+.input-group .btn-outline-secondary {
+    border-color: #E0E0E0;
+    color: #6c757d;
+}
+
+.input-group .btn-outline-secondary:hover {
+    background-color: var(--primary-green);
+    border-color: var(--primary-green);
+    color: white;
+}
+
+/* Loading animation for form submission */
+.btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* Quick access cards hover effect */
+.row .card {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.row .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* Custom form validation styles */
+.form-control.is-invalid,
+.form-select.is-invalid {
+    border-color: #dc3545;
+    box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+}
+
+.form-control.is-valid,
+.form-select.is-valid {
+    border-color: var(--primary-green);
+    box-shadow: 0 0 0 0.2rem rgba(76, 175, 80, 0.25);
+}
+
+/* Responsive adjustments */
+@media (max-width: 576px) {
+    .container {
+        padding: 1rem;
+    }
+    
+    .card-body {
+        padding: 2rem 1.5rem;
+    }
+    
+    .btn-lg {
+        padding: 0.75rem 1.25rem;
+        font-size: 1rem;
+    }
+}
+</style>
+{% endblock %}

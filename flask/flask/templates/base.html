@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Smart Farming Assistant{% endblock %}</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('index') }}">
+                <i class="fas fa-seedling me-2"></i>Smart Farming
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    {% if session.user_id %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url_for('dashboard') }}">
+                                <i class="fas fa-tachometer-alt me-1"></i>Dashboard
+                            </a>
+                        </li>
+                    {% endif %}
+                </ul>
+                
+                <ul class="navbar-nav">
+                    <!-- Language Selector -->
+                    <li class="nav-item dropdown me-3">
+                        <a class="nav-link dropdown-toggle" href="#" id="languageDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-globe me-1"></i><span id="current-language">English</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#" onclick="changeGlobalLanguage('en')"><i class="fas fa-check me-2" id="lang-en" style="visibility:visible;"></i>English</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="changeGlobalLanguage('hi')"><i class="fas fa-check me-2" id="lang-hi" style="visibility:hidden;"></i>हिंदी</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="changeGlobalLanguage('te')"><i class="fas fa-check me-2" id="lang-te" style="visibility:hidden;"></i>తెలుగు</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="changeGlobalLanguage('ta')"><i class="fas fa-check me-2" id="lang-ta" style="visibility:hidden;"></i>தமிழ்</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="changeGlobalLanguage('kn')"><i class="fas fa-check me-2" id="lang-kn" style="visibility:hidden;"></i>ಕನ್ನಡ</a></li>
+                        </ul>
+                    </li>
+                    
+                    {% if session.user_id %}
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                                <i class="fas fa-user me-1"></i>{{ session.user_name }}
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#"><i class="fas fa-user-edit me-2"></i><span data-translate="profile">Profile</span></a></li>
+                                <li><a class="dropdown-item" href="#"><i class="fas fa-cog me-2"></i><span data-translate="settings">Settings</span></a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="{{ url_for('logout') }}"><i class="fas fa-sign-out-alt me-2"></i><span data-translate="logout">Logout</span></a></li>
+                            </ul>
+                        </li>
+                    {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url_for('login') }}">
+                                <i class="fas fa-sign-in-alt me-1"></i><span data-translate="login">Login</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url_for('register') }}">
+                                <i class="fas fa-user-plus me-1"></i><span data-translate="register">Register</span>
+                            </a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="container mt-3">
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ 'danger' if category == 'error' else 'success' if category == 'success' else 'info' }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <!-- Main Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-5 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5><i class="fas fa-seedling me-2"></i>Smart Farming</h5>
+                    <p>Empowering farmers with AI-powered agriculture solutions for sustainable farming practices.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-light text-decoration-none">About Us</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Services</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Contact</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Contact Info</h5>
+                    <p><i class="fas fa-envelope me-2"></i>support@smartfarming.com</p>
+                    <p><i class="fas fa-phone me-2"></i>+91 12345 67890</p>
+                    <div class="social-links">
+                        <a href="#" class="text-light me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-light me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-light me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-light"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="text-center">
+                <p>&copy; 2024 Smart Farming Assistant. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Global Translation System -->
+    <script>
+    let globalCurrentLanguage = 'en';
+    
+    // Comprehensive translation dictionary
+    const globalTranslations = {
+        'en': {
+            // Navigation
+            'dashboard': 'Dashboard',
+            'profile': 'Profile',
+            'settings': 'Settings',
+            'logout': 'Logout',
+            'login': 'Login',
+            'register': 'Register',
+            
+            // Common words
+            'home': 'Home',
+            'about': 'About',
+            'contact': 'Contact',
+            'services': 'Services',
+            'back': 'Back',
+            'next': 'Next',
+            'save': 'Save',
+            'cancel': 'Cancel',
+            'submit': 'Submit',
+            'update': 'Update',
+            'delete': 'Delete',
+            'edit': 'Edit',
+            'view': 'View',
+            'search': 'Search',
+            'filter': 'Filter',
+            'sort': 'Sort',
+            'loading': 'Loading...',
+            'error': 'Error',
+            'success': 'Success',
+            'warning': 'Warning',
+            'info': 'Information'
+        },
+        'hi': {
+            // Navigation
+            'dashboard': 'डैशबोर्ड',
+            'profile': 'प्रोफाइल',
+            'settings': 'सेटिंग्स',
+            'logout': 'लॉगआउट',
+            'login': 'लॉगिन',
+            'register': 'रजिस्टर',
+            
+            // Common words
+            'home': 'घर',
+            'about': 'के बारे में',
+            'contact': 'संपर्क',
+            'services': 'सेवाएं',
+            'back': 'वापस',
+            'next': 'अगला',
+            'save': 'सेव करें',
+            'cancel': 'रद्द करें',
+            'submit': 'जमा करें',
+            'update': 'अपडेट',
+            'delete': 'हटाएं',
+            'edit': 'संपादित करें',
+            'view': 'देखें',
+            'search': 'खोजें',
+            'filter': 'फिल्टर',
+            'sort': 'क्रमबद्ध करें',
+            'loading': 'लोड हो रहा है...',
+            'error': 'त्रुटि',
+            'success': 'सफलता',
+            'warning': 'चेतावनी',
+            'info': 'जानकारी'
+        },
+        'te': {
+            // Navigation
+            'dashboard': 'డ్యాష్బోర్డ్',
+            'profile': 'ప్రొఫైల్',
+            'settings': 'సెట్టింగ్స్',
+            'logout': 'లాగ్ అవుట్',
+            'login': 'లాగిన్',
+            'register': 'రజిస్టర్',
+            
+            // Common words
+            'home': 'ఇల్లు',
+            'about': 'గురించి',
+            'contact': 'సంపర్కం',
+            'services': 'సేవలు',
+            'back': 'వెనుక',
+            'next': 'తరువాత',
+            'save': 'సేవ్ చేయండి',
+            'cancel': 'రద్దు చేయండి',
+            'submit': 'సమర్పించండి',
+            'update': 'అప్డేట్',
+            'delete': 'తొలగించండి',
+            'edit': 'ఎడిట్',
+            'view': 'చూడండి',
+            'search': 'వెతకండి',
+            'filter': 'ఫిల్టర్',
+            'sort': 'క్రమపరచండి',
+            'loading': 'లోడ్ అవుతోంది...',
+            'error': 'తప్పు',
+            'success': 'విజయం',
+            'warning': 'మున్నరిక',
+            'info': 'సమాచారం'
+        },
+        'ta': {
+            // Navigation
+            'dashboard': 'கட்டுப்பாடு',
+            'profile': 'விவரம்',
+            'settings': 'அமைப்புகள்',
+            'logout': 'வெளியேறு',
+            'login': 'உள்நுழை',
+            'register': 'கண்டிகை',
+            
+            // Common words
+            'home': 'வீடு',
+            'about': 'பற்றி',
+            'contact': 'தொடர்பு',
+            'services': 'சேவைகள்',
+            'back': 'பின்',
+            'next': 'அடுத்தது',
+            'save': 'சேமி',
+            'cancel': 'ரத்து',
+            'submit': 'சமர்ப்பி',
+            'update': 'புதுப்பி',
+            'delete': 'அழி',
+            'edit': 'திருத்து',
+            'view': 'பார்',
+            'search': 'தேடு',
+            'filter': 'வடிகட்டி',
+            'sort': 'வரிசைப்படுத்து',
+            'loading': 'ஏற்றுகிறது...',
+            'error': 'பிழை',
+            'success': 'வெற்றி',
+            'warning': 'எச்சரிக்கை',
+            'info': 'தகவல்'
+        },
+        'kn': {
+            // Navigation
+            'dashboard': 'ಡ್ಯಾಷ್ಬೋರ್ಡ್',
+            'profile': 'ಪ್ರೊಫೈಲ್',
+            'settings': 'ಸೆಟ್ಟಿಂಗ್ಸ್',
+            'logout': 'ಲಾಗ್ ಆಉಟ್',
+            'login': 'ಲಾಗಿನ್',
+            'register': 'ನೋಂದಣಿ',
+            
+            // Common words
+            'home': 'ಮನೆ',
+            'about': 'ಬಗ್ಗೆ',
+            'contact': 'ಸಂಪರ್ಕ',
+            'services': 'ಸೇವೆಗಳು',
+            'back': 'ಹಿಂದೆ',
+            'next': 'ಮುಂದಿನ',
+            'save': 'ಸೇವ್ ಮಾಡಿ',
+            'cancel': 'ರದ್ದು ಮಾಡಿ',
+            'submit': 'ಸಮರ್ಪಣೆ',
+            'update': 'ಅಪ್ಡೇಟ್',
+            'delete': 'ಅಳಿಸಿ',
+            'edit': 'ಸಂಪಾದನೆ',
+            'view': 'ನೋಡಿ',
+            'search': 'ಹುಡುಕಿ',
+            'filter': 'ಫಿಲ್ಟರ್',
+            'sort': 'ಕ್ರಮವರಿಸಿ',
+            'loading': 'ಲೋಡ್ ಆಗುತ್ತಿದೆ...',
+            'error': 'ತಪ್ಪು',
+            'success': 'ಯಶಸ್ಸು',
+            'warning': 'ಎಚ್ಚರಿಕೆ',
+            'info': 'ಮಾಹಿತಿ'
+        }
+    };
+    
+    function changeGlobalLanguage(lang) {
+        globalCurrentLanguage = lang;
+        
+        // Update current language display
+        const languageNames = {
+            'en': 'English',
+            'hi': 'हिंदी',
+            'te': 'తెలుగు',
+            'ta': 'தமிழ்',
+            'kn': 'ಕನ್ನಡ'
+        };
+        
+        document.getElementById('current-language').textContent = languageNames[lang];
+        
+        // Update language selector checkmarks
+        ['en', 'hi', 'te', 'ta', 'kn'].forEach(l => {
+            const checkbox = document.getElementById(`lang-${l}`);
+            if (checkbox) {
+                checkbox.style.visibility = l === lang ? 'visible' : 'hidden';
+            }
+        });
+        
+        // Translate all elements with data-translate attribute
+        const elementsToTranslate = document.querySelectorAll('[data-translate]');
+        elementsToTranslate.forEach(element => {
+            const key = element.getAttribute('data-translate');
+            if (globalTranslations[lang] && globalTranslations[lang][key]) {
+                element.textContent = globalTranslations[lang][key];
+            }
+        });
+        
+        // Call page-specific translation if available
+        if (typeof pageSpecificTranslation === 'function') {
+            pageSpecificTranslation(lang);
+        }
+        
+        // Store language preference
+        localStorage.setItem('selectedLanguage', lang);
+        
+        // Trigger custom language change event
+        window.dispatchEvent(new CustomEvent('languageChanged', { detail: { language: lang } }));
+    }
+    
+    // Load saved language on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        const savedLanguage = localStorage.getItem('selectedLanguage') || 'en';
+        if (savedLanguage !== 'en') {
+            changeGlobalLanguage(savedLanguage);
+        }
+    });
+    </script>
+    
+    <!-- Custom JS -->
+    {% block scripts %}{% endblock %}
+</body>
+</html>

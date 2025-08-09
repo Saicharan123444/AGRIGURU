@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Settings - Smart Farming Assistant{% endblock %}
+
+{% block content %}
+div class="container-fluid py-4"
+    div class="row"
+        div class="col-12"
+            div class="d-flex justify-content-between align-items-center mb-4"
+                div
+                    h1i class="fas fa-cog me-2 text-primary"/iSettings/h1
+                    p class="text-muted mb-0"Manage your account settings/p
+                /div
+                a href="/profile" class="btn btn-outline-secondary"
+                    i class="fas fa-arrow-left me-2"/iBack to Profile
+                /a
+            /div
+        /div
+    /div
+
+    div class="row"
+        div class="col-md-6"
+            div class="card"
+                div class="card-header"
+                    h5 class="mb-0"Notification Settings/h5
+                /div
+                div class="card-body"
+                    form action="/settings/update" method="post"
+                        div class="form-check"
+                            input class="form-check-input" type="checkbox" name="sms_notifications" id="smsNotifications" {{ 'checked' if user_data.sms_notifications else '' }}
+                            label class="form-check-label" for="smsNotifications"
+                                SMS Notifications
+                            /label
+                        /div
+                        div class="form-check"
+                            input class="form-check-input" type="checkbox" name="email_notifications" id="emailNotifications" {{ 'checked' if user_data.email_notifications else '' }}
+                            label class="form-check-label" for="emailNotifications"
+                                Email Notifications
+                            /label
+                        /div
+                        button type="submit" class="btn btn-primary mt-3"Save/button
+                    /form
+                /div
+            /div
+        /div
+
+        div class="col-md-6"
+            div class="card"
+                div class="card-header"
+                    h5 class="mb-0"Preference Settings/h5
+                /div
+                div class="card-body"
+                    form action="/settings/update" method="post"
+                        div class="mb-3"
+                            label for="language" class="form-label"Preferred Language/label
+                            select class="form-select" name="language" id="language"
+                                option value="en" {{ 'selected' if user_data.language == 'en' else '' }}English/option
+                                option value="es" {{ 'selected' if user_data.language == 'es' else '' }}Spanish/option
+                                !-- Add more languages as needed -->
+                            /select
+                        /div
+                        div class="mb-3"
+                            label for="theme" class="form-label"Theme/label
+                            select class="form-select" name="theme" id="theme"
+                                option value="light" {{ 'selected' if user_data.theme == 'light' else '' }}Light Mode/option
+                                option value="dark" {{ 'selected' if user_data.theme == 'dark' else '' }}Dark Mode/option
+                            /select
+                        /div
+                        button type="submit" class="btn btn-primary"Save/button
+                    /form
+                /div
+            /div
+        /div
+    /div
+/div
+{% endblock %}

@@ -1,0 +1,186 @@
+{% extends "base.html" %}
+
+{% block title %}Disease Prediction - Smart Farming Assistant{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h1><i class="fas fa-bug me-2 text-warning"></i>Disease Prediction</h1>
+                    <p class="text-muted mb-0">AI-powered crop disease detection and prevention</p>
+                </div>
+                <a href="/farmer/dashboard" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-microscope me-2"></i>Disease Analysis</h5>
+                </div>
+                <div class="card-body">
+                    <form id="diseaseForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="cropType" class="form-label">Crop Type</label>
+                                <select class="form-select" id="cropType" required>
+                                    <option value="">Select crop type</option>
+                                    <option value="rice">Rice</option>
+                                    <option value="wheat">Wheat</option>
+                                    <option value="tomato">Tomato</option>
+                                    <option value="maize">Maize</option>
+                                    <option value="cotton">Cotton</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="growthStage" class="form-label">Growth Stage</label>
+                                <select class="form-select" id="growthStage" required>
+                                    <option value="">Select growth stage</option>
+                                    <option value="seedling">Seedling</option>
+                                    <option value="vegetative">Vegetative</option>
+                                    <option value="flowering">Flowering</option>
+                                    <option value="maturity">Maturity</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="symptoms" class="form-label">Observed Symptoms</label>
+                                <textarea class="form-control" id="symptoms" rows="3" placeholder="Describe any symptoms you've observed..."></textarea>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="location" class="form-label">Farm Location</label>
+                                <input type="text" class="form-control" id="location" placeholder="Enter your location">
+                            </div>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-warning btn-lg">
+                                <i class="fas fa-search me-2"></i>Analyze Disease Risk
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h6 class="mb-0"><i class="fas fa-shield-alt me-2"></i>Prevention Tips</h6>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info">
+                        <h6><i class="fas fa-lightbulb me-2"></i>General Tips</h6>
+                        <ul class="mb-0">
+                            <li>Regular field monitoring</li>
+                            <li>Proper crop rotation</li>
+                            <li>Balanced fertilization</li>
+                            <li>Good drainage systems</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card shadow-sm mt-3">
+                <div class="card-header">
+                    <h6 class="mb-0"><i class="fas fa-thermometer-half me-2"></i>Current Conditions</h6>
+                </div>
+                <div class="card-body">
+                    <div id="weatherConditions">
+                        <p class="text-muted">Loading weather data...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Results Section -->
+    <div class="row mt-4" id="resultsSection" style="display:none;">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-chart-line me-2"></i>Disease Risk Analysis</h5>
+                </div>
+                <div class="card-body" id="analysisResults">
+                    <!-- Results will be populated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('diseaseForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // Show loading state
+    const submitBtn = e.target.querySelector('button[type="submit"]');
+    const originalText = submitBtn.innerHTML;
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Analyzing...';
+    submitBtn.disabled = true;
+    
+    setTimeout(() => {
+        // Mock analysis results
+        const mockResults = {
+            riskLevel: 'Medium',
+            detectedDiseases: ['Leaf Spot', 'Bacterial Blight'],
+            recommendations: [
+                'Apply copper-based fungicide',
+                'Improve field drainage',
+                'Reduce plant density'
+            ]
+        };
+        
+        displayResults(mockResults);
+        
+        // Reset button
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+    }, 2000);
+});
+
+function displayResults(results) {
+    const resultsSection = document.getElementById('resultsSection');
+    const analysisResults = document.getElementById('analysisResults');
+    
+    let riskColor = 'success';
+    if (results.riskLevel === 'Medium') riskColor = 'warning';
+    else if (results.riskLevel === 'High') riskColor = 'danger';
+    
+    analysisResults.innerHTML = `
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card bg-${riskColor} text-white text-center">
+                    <div class="card-body">
+                        <h3>${results.riskLevel}</h3>
+                        <p class="mb-0">Risk Level</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-8">
+                <h6>Potential Diseases:</h6>
+                <div class="d-flex gap-2 mb-3">
+                    ${results.detectedDiseases.map(disease => 
+                        `<span class="badge bg-warning">${disease}</span>`
+                    ).join('')}
+                </div>
+                <h6>Recommendations:</h6>
+                <ul class="list-unstyled">
+                    ${results.recommendations.map(rec => 
+                        `<li><i class="fas fa-check-circle text-success me-2"></i>${rec}</li>`
+                    ).join('')}
+                </ul>
+            </div>
+        </div>
+    `;
+    
+    resultsSection.style.display = 'block';
+}
+</script>
+{% endblock %}

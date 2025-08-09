@@ -1,0 +1,240 @@
+{% extends "base.html" %}
+
+{% block title %}7-Day Forecast - Smart Farming Assistant{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h1><i class="fas fa-cloud-sun me-2 text-info"></i>7-Day Weather Forecast</h1>
+                    <p class="text-muted mb-0">Detailed weather predictions for farming decisions</p>
+                    <p class="text-info"><i class="fas fa-map-marker-alt me-1"></i><span id="current-location">{{ location_name or 'Delhi' }}</span></p>
+                </div>
+                <div class="d-flex gap-2">
+                    <input type="text" class="form-control" id="locationInput" placeholder="Enter location" style="width: 200px;">
+                    <button class="btn btn-primary" onclick="updateForecast()">
+                        <i class="fas fa-sync-alt me-2"></i>Update
+                    </button>
+                <a href="/farmer/dashboard" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Current Weather -->
+    <div class="row mb-4" id="currentWeather">
+        <div class="col-md-4">
+            <div class="card bg-primary text-white">
+                <div class="card-body text-center">
+                    <i class="fas fa-sun fa-3x mb-3" id="current-icon"></i>
+                    <h2 id="current-temp">{{ weather_forecast[0].temperature if weather_forecast else '25' }}°C</h2>
+                    <p class="mb-0">Current Temperature</p>
+                    <small id="current-condition">{{ weather_forecast[0].description if weather_forecast else 'Partly Cloudy' }}</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-info text-white">
+                <div class="card-body text-center">
+                    <i class="fas fa-tint fa-3x mb-3"></i>
+                    <h2 id="current-humidity">{{ weather_forecast[0].humidity if weather_forecast else '65' }}%</h2>
+                    <p class="mb-0">Humidity</p>
+                    <small>Optimal for crops</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-success text-white">
+                <div class="card-body text-center">
+                    <i class="fas fa-wind fa-3x mb-3"></i>
+                    <h2 id="current-wind">{{ weather_forecast[0].wind_speed if weather_forecast else '12' }} km/h</h2>
+                    <p class="mb-0">Wind Speed</p>
+                    <small>Light breeze</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7-Day Forecast -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-calendar-alt me-2"></i>7-Day Detailed Forecast</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row" id="forecastDays">
+                        <!-- Forecast days will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Farming Recommendations -->
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-seedling me-2"></i>Farming Recommendations</h5>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info">
+                        <h6><i class="fas fa-lightbulb me-2"></i>This Week's Recommendations</h6>
+                        <ul class="mb-0">
+                            <li>Good week for planting leafy vegetables</li>
+                            <li>Monitor soil moisture levels due to expected rain</li>
+                            <li>Harvest ready crops before Thursday's rain</li>
+                            <li>Apply fertilizer early in the week</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h6 class="mb-0"><i class="fas fa-exclamation-triangle me-2"></i>Weather Alerts</h6>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-warning">
+                        <strong>Rain Alert!</strong><br>
+                        Heavy rain expected on Thursday. Plan your field activities accordingly.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+let currentLocation = '{{ location_name or "Delhi" }}';
+
+document.addEventListener('DOMContentLoaded', function() {
+    {% if weather_forecast %}
+        loadForecastData({{ weather_forecast | tojsonfilter }});
+    {% else %}
+        loadForecast();
+    {% endif %}
+});
+
+function updateForecast() {
+    const location = document.getElementById('locationInput').value || currentLocation;
+    if (!location) {
+        alert('Please enter a location');
+        return;
+    }
+    
+    // Show loading
+    document.getElementById('forecastDays').innerHTML = `
+        <div class="col-12 text-center">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="mt-2">Fetching weather data...</p>
+        </div>
+    `;
+    
+    // Redirect to forecast page with new location
+    window.location.href = `/farmer/forecast?location=${encodeURIComponent(location)}`;
+}
+
+function loadForecastData(weatherData) {
+    const container = document.getElementById('forecastDays');
+    container.innerHTML = '';
+    
+    if (!weatherData || weatherData.length === 0) {
+        loadForecast(); // Fallback to mock data
+        return;
+    }
+    
+    weatherData.forEach((forecast, index) => {
+        const dayCard = document.createElement('div');
+        dayCard.className = 'col-md-3 col-sm-6 mb-3';
+        
+        const dayNames = ['Today', 'Tomorrow', 'Day 3', 'Day 4', 'Day 5', 'Day 6', 'Day 7'];
+        const dayName = dayNames[index] || `Day ${index + 1}`;
+        
+        // Get weather icon based on condition
+        let weatherIcon = 'fa-sun';
+        if (forecast.description) {
+            const desc = forecast.description.toLowerCase();
+            if (desc.includes('rain') || desc.includes('shower')) weatherIcon = 'fa-cloud-rain';
+            else if (desc.includes('cloud')) weatherIcon = 'fa-cloud';
+            else if (desc.includes('clear') || desc.includes('sun')) weatherIcon = 'fa-sun';
+            else if (desc.includes('partly')) weatherIcon = 'fa-cloud-sun';
+        }
+        
+        dayCard.innerHTML = `
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <h6 class="card-title">${dayName}</h6>
+                    <small class="text-muted">${forecast.date || ''}</small>
+                    <i class="fas ${weatherIcon} fa-2x my-3 text-primary"></i>
+                    <h5>${forecast.temperature || 'N/A'}°C</h5>
+                    <p class="mb-2">${forecast.description || 'Clear'}</p>
+                    <div class="d-flex justify-content-between text-sm">
+                        <small><i class="fas fa-tint me-1"></i>${forecast.humidity || 'N/A'}%</small>
+                        <small><i class="fas fa-cloud-rain me-1"></i>${forecast.rainfall || '0'}mm</small>
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        container.appendChild(dayCard);
+    });
+    
+    // Update current weather if data available
+    if (weatherData[0]) {
+        const current = weatherData[0];
+        document.getElementById('current-temp').textContent = `${current.temperature || '25'}°C`;
+        document.getElementById('current-humidity').textContent = `${current.humidity || '65'}%`;
+        document.getElementById('current-wind').textContent = `${current.wind_speed || '12'} km/h`;
+        document.getElementById('current-condition').textContent = current.description || 'Partly Cloudy';
+    }
+}
+
+function loadForecast() {
+    // Fallback mock data
+    const forecastData = [
+        { day: 'Today', date: 'Jan 15', temp: '25°/18°', condition: 'Sunny', icon: 'fa-sun', humidity: '65%', rain: '0%' },
+        { day: 'Tomorrow', date: 'Jan 16', temp: '27°/19°', condition: 'Partly Cloudy', icon: 'fa-cloud-sun', humidity: '70%', rain: '10%' },
+        { day: 'Wednesday', date: 'Jan 17', temp: '24°/17°', condition: 'Cloudy', icon: 'fa-cloud', humidity: '75%', rain: '20%' },
+        { day: 'Thursday', date: 'Jan 18', temp: '22°/16°', condition: 'Rainy', icon: 'fa-cloud-rain', humidity: '85%', rain: '80%' },
+        { day: 'Friday', date: 'Jan 19', temp: '23°/17°', condition: 'Partly Cloudy', icon: 'fa-cloud-sun', humidity: '72%', rain: '15%' },
+        { day: 'Saturday', date: 'Jan 20', temp: '26°/19°', condition: 'Sunny', icon: 'fa-sun', humidity: '68%', rain: '5%' },
+        { day: 'Sunday', date: 'Jan 21', temp: '28°/20°', condition: 'Sunny', icon: 'fa-sun', humidity: '65%', rain: '0%' }
+    ];
+
+    const container = document.getElementById('forecastDays');
+    container.innerHTML = '';
+
+    forecastData.forEach(forecast => {
+        const dayCard = document.createElement('div');
+        dayCard.className = 'col-md-3 col-sm-6 mb-3';
+        
+        dayCard.innerHTML = `
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <h6 class="card-title">${forecast.day}</h6>
+                    <small class="text-muted">${forecast.date}</small>
+                    <i class="fas ${forecast.icon} fa-2x my-3 text-primary"></i>
+                    <h5>${forecast.temp}</h5>
+                    <p class="mb-2">${forecast.condition}</p>
+                    <div class="d-flex justify-content-between text-sm">
+                        <small><i class="fas fa-tint me-1"></i>${forecast.humidity}</small>
+                        <small><i class="fas fa-cloud-rain me-1"></i>${forecast.rain}</small>
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        container.appendChild(dayCard);
+    });
+}
+</script>
+{% endblock %}
